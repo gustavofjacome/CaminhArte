@@ -8,7 +8,13 @@ import os
 from .settings import *
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get('SECRET_KEY')
+# Se DJANGO_SECRET_KEY for "generateValue: true", gera uma chave secreta
+SECRET_KEY_ENV = os.environ.get('SECRET_KEY', '')
+if SECRET_KEY_ENV == 'generateValue: true' or not SECRET_KEY_ENV:
+    import secrets
+    SECRET_KEY = secrets.token_urlsafe(64)
+else:
+    SECRET_KEY = SECRET_KEY_ENV
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'

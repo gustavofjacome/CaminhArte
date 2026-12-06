@@ -10,7 +10,13 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Segurança: ler variáveis de ambiente (nunca hardcode de senhas/chaves)
-SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", None)
+# Se DJANGO_SECRET_KEY for "generateValue: true", gera uma chave secreta
+SECRET_KEY_ENV = os.environ.get("DJANGO_SECRET_KEY", "")
+if SECRET_KEY_ENV == "generateValue: true" or not SECRET_KEY_ENV:
+    import secrets
+    SECRET_KEY = secrets.token_urlsafe(64)
+else:
+    SECRET_KEY = SECRET_KEY_ENV
 
 DEBUG = os.environ.get("DJANGO_DEBUG", "False").lower() == "true"
 
