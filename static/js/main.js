@@ -1,5 +1,79 @@
 /* CaminArte — interações de interface */
 document.addEventListener("DOMContentLoaded", () => {
+    const atualizarLogos = () => {
+        const temaEscuro = document.body.classList.contains("accessibility-dark");
+        document.querySelectorAll("[data-logo-light][data-logo-dark]").forEach((logo) => {
+            const atributo = logo.tagName === "LINK" ? "href" : "src";
+            const imagem = temaEscuro ? logo.dataset.logoDark : logo.dataset.logoLight;
+            if (logo.getAttribute(atributo) !== imagem) {
+                logo.setAttribute(atributo, imagem);
+            }
+        });
+    };
+
+    atualizarLogos();
+
+    /* Controles de acessibilidade --------------------------------------- */
+    document.querySelectorAll("[data-text-size]").forEach((botao) => {
+        botao.addEventListener("click", () => {
+            const acao = botao.dataset.textSize;
+            if (acao === "reset") {
+                document.documentElement.style.fontSize = "";
+                return;
+            }
+
+            const atual = Number.parseFloat(
+                window.getComputedStyle(document.documentElement).fontSize
+            );
+            const proximo = acao === "increase" ? atual + 1 : atual - 1;
+            document.documentElement.style.fontSize = `${Math.min(20, Math.max(14, proximo))}px`;
+        });
+    });
+
+    document.querySelectorAll("[data-toggle-contrast], [data-toggle-theme]").forEach((botao) => {
+        const contraste = botao.hasAttribute("data-toggle-contrast");
+        const classe = contraste ? "accessibility-high-contrast" : "accessibility-dark";
+        const atualizarRotuloTema = (ativo) => {
+            const rotulo = botao.querySelector("[data-theme-label]");
+            const icone = botao.querySelector("[data-theme-icon]");
+            if (rotulo) {
+                rotulo.textContent = ativo ? "Modo claro" : "Modo escuro";
+            }
+            if (icone) {
+                icone.className = ativo ? "bi bi-sun" : "bi bi-moon";
+            }
+        };
+        const temaAtivo = document.body.classList.contains(classe);
+        botao.setAttribute(
+            "aria-pressed",
+            String(temaAtivo)
+        );
+        if (!contraste) atualizarRotuloTema(temaAtivo);
+        botao.addEventListener("click", () => {
+            const ativo = document.body.classList.toggle(classe);
+            botao.setAttribute("aria-pressed", String(ativo));
+            if (!contraste) {
+                if (ativo) {
+                    localStorage.setItem("caminharte.modoEscuro", "ativo");
+                } else {
+                    localStorage.removeItem("caminharte.modoEscuro");
+                }
+                atualizarLogos();
+                atualizarRotuloTema(ativo);
+            }
+        });
+    });
+
+    const modalEvento = document.getElementById("modalEvento");
+    if (
+        modalEvento
+        && modalEvento.dataset.openOnLoad === "true"
+        && window.bootstrap
+        && window.bootstrap.Modal
+    ) {
+        window.bootstrap.Modal.getOrCreateInstance(modalEvento).show();
+    }
+
     /* Cabeçalho com sombra ao rolar ------------------------------------- */
     const header = document.getElementById("siteHeader");
     if (header) {

@@ -1,6 +1,6 @@
 # CaminArte
 
-<img src="logo.png" width="160" height="160" alt="Logo do CaminArte" />
+<img src="static/img/MarcaCaminharteHorizontal.svg" width="320" height="89" alt="Logo do CaminhArte" />
 
 Sistema web para gerenciamento dos eventos do projeto de extensão **CaminArte**,
 que promove visitas a locais urbanos pouco explorados de Natal/RN.
@@ -14,7 +14,7 @@ suas inscrições sem precisar criar conta.
 - Página inicial com a agenda de eventos e indicadores do projeto
 - Listagem e detalhes dos eventos disponíveis
 - Inscrição pública em eventos, com validação de vagas, prazo e duplicidade
-- Autenticação exclusiva dos organizadores
+- Cadastro e autenticação dos organizadores
 - Painel administrativo com indicadores, eventos e inscrições
 - Cadastro, edição e cancelamento de eventos
 - Lista de participantes por evento e quantidade de inscritos

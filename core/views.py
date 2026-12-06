@@ -1,6 +1,7 @@
 from django.views import View
 from django.shortcuts import render
 
+from eventos.forms import EventoForm
 from eventos.services import EventoService
 
 
@@ -17,5 +18,6 @@ class HomeView(View):
             {
                 "eventos_destaque": servico.listar_eventos_disponiveis(limite=3),
                 "estatisticas": servico.estatisticas(),
+                "form_evento": EventoForm(),
             },
         )

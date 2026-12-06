@@ -1,0 +1,55 @@
+{% extends "painel/base_painel.html" %}
+
+{% block title %}Minha conta • CaminArte{% endblock %}
+{% block painel_titulo %}Minha conta{% endblock %}
+{% block painel_subtitulo %}Atualize seu nome e mantenha sua senha segura.{% endblock %}
+
+{% block painel_conteudo %}
+    <section class="panel-card mb-4" aria-labelledby="tituloNome">
+        <div class="panel-card__header">
+            <h2 id="tituloNome">Nome</h2>
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="acao" value="nome">
+            <div class="mb-3">
+                <label for="{{ nome_form.nome.id_for_label }}" class="form-label">
+                    {{ nome_form.nome.label }}
+                </label>
+                {{ nome_form.nome }}
+                {% for erro in nome_form.nome.errors %}
+                    <div class="invalid-feedback d-block">{{ erro }}</div>
+                {% endfor %}
+            </div>
+            <button type="submit" class="btn btn-brand">Salvar nome</button>
+        </form>
+    </section>
+
+    <section class="panel-card" aria-labelledby="tituloSenha">
+        <div class="panel-card__header">
+            <h2 id="tituloSenha">Alterar senha</h2>
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="acao" value="senha">
+            {% if senha_form.non_field_errors %}
+                <div class="alert alert-danger" role="alert">
+                    {% for erro in senha_form.non_field_errors %}<div>{{ erro }}</div>{% endfor %}
+                </div>
+            {% endif %}
+            {% for campo in senha_form %}
+                <div class="mb-3">
+                    <label for="{{ campo.id_for_label }}" class="form-label">{{ campo.label }}</label>
+                    {{ campo }}
+                    {% if campo.help_text %}
+                        <div class="form-text">{{ campo.help_text }}</div>
+                    {% endif %}
+                    {% for erro in campo.errors %}
+                        <div class="invalid-feedback d-block">{{ erro }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-brand">Alterar senha</button>
+        </form>
+    </section>
+{% endblock %}

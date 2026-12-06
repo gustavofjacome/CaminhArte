@@ -418,3 +418,70 @@ class EventosViewsTests(BaseEventosTestCase):
             resposta, reverse("painel:eventos"), fetch_redirect_response=False
         )
         self.assertTrue(Evento.objects.filter(titulo="Evento pelo painel").exists())
+
+    def test_modal_exibe_campos_do_evento_sem_campo_de_acessibilidade_extra(self):
+        self.client.force_login(self.organizador)
+
+        resposta = self.client.get(reverse("core:home"))
+
+        self.assertContains(resposta, 'name="data_fim_inscricao"')
+        self.assertContains(resposta, 'name="duracao_estimada"')
+        self.assertContains(resposta, 'name="imagem"')
+        self.assertNotContains(resposta, 'name="notas_acessibilidade"')
+
+    def test_modal_cadastra_evento_e_retorna_a_pagina_inicial(self):
+        self.client.force_login(self.organizador)
+        agora = timezone.now()
+        dados = self.dados_evento()
+
+        resposta = self.client.post(
+            reverse("painel:evento_novo"),
+            {
+                "origem": "modal-inicio",
+                "titulo": dados["titulo"],
+                "descricao": dados["descricao"],
+                "local": dados["local"],
+                "ponto_encontro": dados["ponto_encontro"],
+                "data_hora": (agora + timedelta(days=20)).strftime(
+                    "%Y-%m-%dT%H:%M"
+                ),
+                "data_fim_inscricao": (agora + timedelta(days=18)).strftime(
+                    "%Y-%m-%dT%H:%M"
+                ),
+                "duracao_estimada": dados["duracao_estimada"],
+                "quantidade_maxima_vagas": dados["quantidade_maxima_vagas"],
+            },
+        )
+
+        self.assertRedirects(
+            resposta, reverse("core:home"), fetch_redirect_response=False
+        )
+        self.assertEqual(Evento.objects.get().organizador, self.organizador)
+
+    def test_modal_reabre_com_erro_de_regra_de_negocio(self):
+        self.client.force_login(self.organizador)
+        agora = timezone.now()
+
+        resposta = self.client.post(
+            reverse("painel:evento_novo"),
+            {
+                "origem": "modal-inicio",
+                "titulo": "Caminhada fora do prazo",
+                "descricao": "Descrição de teste.",
+                "local": "Natal/RN",
+                "ponto_encontro": "Praça central",
+                "data_hora": (agora + timedelta(days=10)).strftime(
+                    "%Y-%m-%dT%H:%M"
+                ),
+                "data_fim_inscricao": (agora + timedelta(days=11)).strftime(
+                    "%Y-%m-%dT%H:%M"
+                ),
+                "duracao_estimada": 90,
+                "quantidade_maxima_vagas": 10,
+            },
+        )
+
+        self.assertEqual(resposta.status_code, 200)
+        self.assertTrue(resposta.context["abrir_modal_evento"])
+        self.assertContains(resposta, "O prazo de inscrição deve terminar antes")
+        self.assertEqual(Evento.objects.count(), 0)

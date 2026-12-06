@@ -1,35 +1,41 @@
 {% extends "base.html" %}
 
-{% block title %}Eventos disponíveis • CaminArte{% endblock %}
+{% block title %}Eventos cadastrados • CaminhArte{% endblock %}
 
 {% block content %}
-<section class="page-hero">
-    <div class="container">
-        <nav aria-label="breadcrumb" class="breadcrumb-wrap">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Início</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Eventos</li>
-            </ol>
+<section class="catalogue-section">
+    <div class="container catalogue-container">
+        <nav aria-label="Navegação estrutural" class="catalogue-breadcrumb">
+            <a href="{% url 'core:home' %}">Início</a>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">Eventos</span>
         </nav>
-        <div class="page-hero__content">
+
+        <div class="catalogue-heading">
             <div>
-                <span class="eyebrow eyebrow--light">Agenda CaminArte</span>
-                <h1>Eventos disponíveis</h1>
-                <p>Escolha uma caminhada e reserve sua vaga. As inscrições são gratuitas.</p>
+                <span class="eyebrow">Agenda CaminhArte</span>
+                <h1>Eventos cadastrados</h1>
+                <p>Escolha uma caminhada e conheça os detalhes de ponto de encontro e vagas. As visitas são gratuitas.</p>
             </div>
-            <div class="page-hero__count">
-                <strong>{{ total_eventos }}</strong>
-                <span>evento{{ total_eventos|pluralize }} na agenda</span>
+            <div class="catalogue-heading__actions">
+                <div class="catalogue-count" aria-label="{{ total_eventos }} eventos na agenda">
+                    <strong>{{ total_eventos }}</strong>
+                    <span>evento{{ total_eventos|pluralize }} na agenda</span>
+                </div>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'painel:evento_novo' %}" class="btn btn-yellow">
+                        <i class="bi bi-calendar-plus me-1" aria-hidden="true"></i> Cadastrar evento
+                    </a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-yellow">
+                        <i class="bi bi-calendar-plus me-1" aria-hidden="true"></i> Cadastrar evento
+                    </a>
+                {% endif %}
             </div>
         </div>
-    </div>
-</section>
 
-<section class="section section--tight">
-    <div class="container">
         {% if eventos %}
-            <h2 class="visually-hidden">Eventos na agenda</h2>
-            <div class="row g-4">
+            <div class="row g-4 catalogue-grid">
                 {% for evento in eventos %}
                     <div class="col-md-6 col-xl-4">
                         {% include "partials/evento_card.html" with evento=evento %}
@@ -37,16 +43,22 @@
                 {% endfor %}
             </div>
         {% else %}
-            <div class="empty-state empty-state--large">
-                <i class="bi bi-calendar2-x"></i>
+            <div class="empty-state empty-state--large catalogue-empty">
+                <i class="bi bi-calendar-x" aria-hidden="true"></i>
                 <h2>Nenhum evento disponível no momento</h2>
-                <p>
-                    Estamos preparando novas caminhadas pelo CaminArte. Volte em breve
-                    para conferir a agenda ou acompanhe nossas redes.
-                </p>
-                <a href="{% url 'core:home' %}" class="btn btn-brand">
-                    Voltar para o início
-                </a>
+                <p>Estamos preparando novas caminhadas pelo CaminhArte. Volte em breve para conferir a agenda ou entre como organizador para publicar o primeiro evento.</p>
+                <div class="catalogue-empty__actions">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'painel:evento_novo' %}" class="btn btn-yellow">
+                            <i class="bi bi-calendar-plus me-1" aria-hidden="true"></i> Cadastrar evento
+                        </a>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="btn btn-yellow">
+                            <i class="bi bi-calendar-plus me-1" aria-hidden="true"></i> Cadastrar evento
+                        </a>
+                    {% endif %}
+                    <a href="{% url 'core:home' %}" class="btn btn-brand-outline">Voltar para o início</a>
+                </div>
             </div>
         {% endif %}
     </div>

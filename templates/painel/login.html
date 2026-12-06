@@ -1,45 +1,41 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Login do organizador • CaminArte{% endblock %}
+{% block title %}Entrar • CaminhArte{% endblock %}
 
 {% block content %}
-<section class="auth-section">
+<section class="auth-screen">
     <div class="container">
-        <div class="auth-card">
-            <div class="auth-card__aside">
-                <div class="auth-card__brand">
-                    <img src="{% static 'img/logo.png' %}" alt="" class="auth-logo">
-                    <span>Camin<span>Arte</span></span>
-                </div>
+        <div class="auth-layout">
+            <aside class="auth-intro">
+                <a class="auth-brand" href="{% url 'core:home' %}">
+                    <img src="{% static 'img/MarcaCaminharteHorizontal.svg' %}" alt="CaminhArte"
+                         data-logo-light="{% static 'img/MarcaCaminharteHorizontal.svg' %}"
+                         data-logo-dark="{% static 'img/MarcaCaminharteHorizontalBranca.svg' %}">
+                </a>
+                <span class="eyebrow">Área do organizador</span>
                 <h1>Gestão de eventos com mais clareza.</h1>
-                <p>
-                    Acesse o painel para cadastrar caminhadas, acompanhar inscrições
-                    e organizar cada encontro do CaminArte.
-                </p>
-                <ul class="auth-beneficios">
-                    <li><i class="bi bi-check-circle-fill"></i> Cadastro e edição de eventos</li>
-                    <li><i class="bi bi-check-circle-fill"></i> Controle de vagas em tempo real</li>
-                    <li><i class="bi bi-check-circle-fill"></i> Lista de participantes por evento</li>
+                <p>Acesse sua conta para cadastrar caminhadas, informar detalhes e organizar cada encontro em Natal.</p>
+                <ul>
+                    <li><i class="bi bi-check-circle" aria-hidden="true"></i> Cadastro e gestão de caminhadas culturais</li>
+                    <li><i class="bi bi-check-circle" aria-hidden="true"></i> Controle de vagas e ponto de encontro</li>
+                    <li><i class="bi bi-check-circle" aria-hidden="true"></i> Acompanhamento das inscrições</li>
                 </ul>
-                <div class="auth-card__decor" aria-hidden="true">
-                    <i class="bi bi-signpost-split"></i>
-                </div>
-            </div>
+                <a class="auth-back" href="{% url 'core:home' %}">
+                    <i class="bi bi-arrow-left" aria-hidden="true"></i> Voltar para o site
+                </a>
+            </aside>
 
-            <div class="auth-card__form">
-                <div class="auth-card__form-head">
-                    <span class="eyebrow">Área restrita</span>
-                    <h2>Entrar no painel</h2>
-                    <p>Use o e-mail e a senha cadastrados pela organização.</p>
+            <div class="auth-form-panel">
+                <div class="auth-form-heading">
+                    <span class="eyebrow">Área do organizador</span>
+                    <h2>Entrar na conta</h2>
+                    <p>Use o e-mail e a senha cadastrados para continuar.</p>
                 </div>
 
                 {% if form.non_field_errors %}
-                    <div class="alert alert-danger d-flex align-items-start gap-2">
-                        <i class="bi bi-exclamation-octagon-fill mt-1"></i>
-                        <div>
-                            {% for erro in form.non_field_errors %}<div>{{ erro }}</div>{% endfor %}
-                        </div>
+                    <div class="alert alert-danger" role="alert">
+                        {% for erro in form.non_field_errors %}<div>{{ erro }}</div>{% endfor %}
                     </div>
                 {% endif %}
 
@@ -48,39 +44,30 @@
                     <input type="hidden" name="next" value="{{ next }}">
 
                     <div class="mb-3">
-                        <label for="{{ form.username.id_for_label }}" class="form-label">{{ form.username.label }}</label>
-                        <div class="input-icon">
-                            <i class="bi bi-envelope"></i>
-                            {{ form.username }}
-                        </div>
-                        {% for erro in form.username.errors %}
-                            <div class="invalid-feedback d-block">{{ erro }}</div>
-                        {% endfor %}
+                        <label for="{{ form.username.id_for_label }}" class="form-label">E-mail</label>
+                        {{ form.username }}
+                        {% for erro in form.username.errors %}<div class="invalid-feedback d-block">{{ erro }}</div>{% endfor %}
                     </div>
-
                     <div class="mb-3">
-                        <label for="{{ form.password.id_for_label }}" class="form-label">{{ form.password.label }}</label>
+                        <div class="auth-password-label">
+                            <label for="{{ form.password.id_for_label }}" class="form-label">Senha</label>
+                        </div>
                         <div class="input-icon input-icon--password">
-                            <i class="bi bi-lock"></i>
                             {{ form.password }}
-                            <button type="button" class="btn-toggle-senha" data-target="{{ form.password.id_for_label }}"
-                                    aria-label="Mostrar senha">
-                                <i class="bi bi-eye"></i>
+                            <button type="button" class="btn-toggle-senha" data-target="{{ form.password.id_for_label }}" aria-label="Mostrar senha">
+                                <i class="bi bi-eye" aria-hidden="true"></i>
                             </button>
                         </div>
-                        {% for erro in form.password.errors %}
-                            <div class="invalid-feedback d-block">{{ erro }}</div>
-                        {% endfor %}
+                        {% for erro in form.password.errors %}<div class="invalid-feedback d-block">{{ erro }}</div>{% endfor %}
                     </div>
-
-                    <button type="submit" class="btn btn-brand btn-lg w-100 mt-2">
-                        Entrar <i class="bi bi-box-arrow-in-right ms-1"></i>
+                    <button type="submit" class="btn btn-brand auth-submit">
+                        <i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i> Entrar
                     </button>
                 </form>
 
-                <div class="auth-card__footer">
-                    <a href="{% url 'core:home' %}"><i class="bi bi-arrow-left me-1"></i> Voltar para o site</a>
-                </div>
+                <p class="auth-form-footer">
+                    Ainda não possui conta? <a href="{% url 'cadastro' %}">Criar cadastro</a>
+                </p>
             </div>
         </div>
     </div>

@@ -199,6 +199,7 @@ class EventoCreateView(PainelMixin, View):
 
     def post(self, request):
         form = EventoForm(request.POST, request.FILES)
+        origem_modal = request.POST.get("origem") == "modal-inicio"
 
         if form.is_valid():
             servico = EventoService.get_instancia()
@@ -210,9 +211,24 @@ class EventoCreateView(PainelMixin, View):
                 messages.success(
                     request, f'Evento "{evento.titulo}" cadastrado com sucesso!'
                 )
+                if origem_modal:
+                    return redirect("core:home")
                 return redirect("painel:eventos")
         else:
             messages.error(request, "Revise os campos destacados para continuar.")
+
+        if origem_modal:
+            servico = EventoService.get_instancia()
+            return render(
+                request,
+                "core/home.html",
+                {
+                    "eventos_destaque": servico.listar_eventos_disponiveis(limite=3),
+                    "estatisticas": servico.estatisticas(),
+                    "form_evento": form,
+                    "abrir_modal_evento": True,
+                },
+            )
 
         return render(
             request,

@@ -31,6 +31,10 @@
                         </a>
 
                         <span class="panel-nav__label">Atalhos</span>
+                        <a href="{% url 'conta' %}"
+                           class="panel-nav__link {% if request.resolver_match.url_name == 'conta' %}active{% endif %}">
+                            <i class="bi bi-person-gear"></i> Minha conta
+                        </a>
                         <a href="{% url 'painel:evento_novo' %}" class="panel-nav__link">
                             <i class="bi bi-plus-circle"></i> Novo evento
                         </a>

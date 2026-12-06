@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Criar conta • CaminhArte{% endblock %}
+
+{% block content %}
+<section class="auth-screen">
+    <div class="container">
+        <div class="auth-layout auth-layout--register">
+            <aside class="auth-intro">
+                <a class="auth-brand" href="{% url 'core:home' %}">
+                    <img src="{% static 'img/MarcaCaminharteHorizontal.svg' %}" alt="CaminhArte"
+                         data-logo-light="{% static 'img/MarcaCaminharteHorizontal.svg' %}"
+                         data-logo-dark="{% static 'img/MarcaCaminharteHorizontalBranca.svg' %}">
+                </a>
+                <span class="eyebrow">Novo cadastro</span>
+                <h1>Faça parte da rede de organizadores.</h1>
+                <p>Crie seu perfil para cadastrar roteiros culturais, compartilhar pontos históricos e ampliar o acesso à arte potiguar.</p>
+                <ul>
+                    <li><i class="bi bi-check-circle" aria-hidden="true"></i> Seu nome e e-mail identificam os eventos publicados</li>
+                    <li><i class="bi bi-check-circle" aria-hidden="true"></i> Publique caminhadas na agenda aberta</li>
+                    <li><i class="bi bi-check-circle" aria-hidden="true"></i> Acompanhe vagas e inscrições em um só lugar</li>
+                </ul>
+                <a class="auth-back" href="{% url 'core:home' %}">
+                    <i class="bi bi-arrow-left" aria-hidden="true"></i> Voltar para o site
+                </a>
+            </aside>
+
+            <div class="auth-form-panel">
+                <div class="auth-form-heading">
+                    <span class="eyebrow">Novo cadastro</span>
+                    <h2>Criar conta</h2>
+                    <p>Preencha os dados do organizador para começar.</p>
+                </div>
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger" role="alert">
+                        {% for erro in form.non_field_errors %}<div>{{ erro }}</div>{% endfor %}
+                    </div>
+                {% endif %}
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="{{ form.nome.id_for_label }}" class="form-label">{{ form.nome.label }}</label>
+                        {{ form.nome }}
+                        {% for erro in form.nome.errors %}<div class="invalid-feedback d-block">{{ erro }}</div>{% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ form.email.id_for_label }}" class="form-label">{{ form.email.label }}</label>
+                        {{ form.email }}
+                        {% for erro in form.email.errors %}<div class="invalid-feedback d-block">{{ erro }}</div>{% endfor %}
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.senha.id_for_label }}" class="form-label">{{ form.senha.label }}</label>
+                            <div class="input-icon input-icon--password">
+                                {{ form.senha }}
+                                <button type="button" class="btn-toggle-senha" data-target="{{ form.senha.id_for_label }}" aria-label="Mostrar senha">
+                                    <i class="bi bi-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            {% for erro in form.senha.errors %}<div class="invalid-feedback d-block">{{ erro }}</div>{% endfor %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.confirmar_senha.id_for_label }}" class="form-label">{{ form.confirmar_senha.label }}</label>
+                            <div class="input-icon input-icon--password">
+                                {{ form.confirmar_senha }}
+                                <button type="button" class="btn-toggle-senha" data-target="{{ form.confirmar_senha.id_for_label }}" aria-label="Mostrar senha">
+                                    <i class="bi bi-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            {% for erro in form.confirmar_senha.errors %}<div class="invalid-feedback d-block">{{ erro }}</div>{% endfor %}
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-yellow auth-submit">
+                        <i class="bi bi-person-plus me-1" aria-hidden="true"></i> Criar conta
+                    </button>
+                </form>
+                <p class="auth-form-footer">
+                    Já possui conta? <a href="{% url 'login' %}">Entrar agora</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
