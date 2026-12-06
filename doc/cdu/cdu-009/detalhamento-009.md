@@ -26,6 +26,11 @@
 |  | 4.2 - O sistema informa que o evento ainda não possui participantes inscritos. |
 
 
+
+## Diagrama de Atividade
+
+![Diagrama de atividade do CDU-009](../imgs/diagrama-atividades/CDU009/atividade-009.png)
+
 > *Obs. as seções a seguir apenas serão utilizadas na segunda unidade do PDSWeb (segundo orientações do gerente do projeto).*
 
 ## **Diagrama de Interação (Sequência ou Comunicação)**
@@ -35,3 +40,8 @@
 ## **Diagrama de Classes de Projeto**
 
 > *Substituir pela imagem contendo as classes (modelo, visão e templates) que implementam o respectivo CDU...*
+
+
+---
+
+[← Voltar para o modelo de casos de uso](../cdu.md)

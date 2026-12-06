@@ -2,22 +2,35 @@
 
 ## Mapa do Site
 
-> Obs.: propõem-se a utilização de alguma ferramenta que possibilite a representação textual do diagrama. como o seguinte exemplo:
-
 ```mermaid
 flowchart TD
-    A[Index] --- B[Login]
-    A --- C[Cadastro]
-    C --- B
-    B --- D[Página 1]
-    B --- E[Página 2]
-    B --- F[Página 3]
+    A[Página inicial] --> B[Lista de eventos]
+    B --> C[Detalhes do evento]
+    C --> D[Formulário de inscrição]
+    A --> E[Login do organizador]
+    E --> F[Painel administrativo]
+    F --> G[Cadastrar evento]
+    F --> H[Consultar eventos cadastrados]
+    H --> I[Editar evento]
+    H --> J[Cancelar evento]
+    H --> K[Visualizar participantes]
+    F --> L[Consultar inscrições]
+    L --> M[Remover inscrição]
 ```
 
-## A. Tela 1: Index
+## Telas sugeridas
 
-> Obs. Substituir pela captura das imagens, sejam elas provenientes do Figma (anexar também o link para o Figma) ou já em HTML e CSS...
+- **Tela 1: Página inicial / listagem de eventos** (Participante)
+- **Tela 2: Detalhes do evento** (Participante)
+- **Tela 3: Formulário de inscrição** (Participante)
+- **Tela 4: Login do organizador** (Organizador)
+- **Tela 5: Painel administrativo / lista de eventos cadastrados** (Organizador)
+- **Tela 6: Cadastro/edição de evento** (Organizador)
+- **Tela 7: Lista de participantes/inscrições** (Organizador)
 
-## B. Tela 2: Login
+> Obs.: substituir pelas capturas/imagens dos protótipos (Figma ou HTML/CSS) quando disponíveis.
 
-> Obs. Substituir pela captura das imagens, sejam elas provenientes do Figma (anexar também o link para o Figma) ou já em HTML e CSS...
+## Referências
+
+- [Documento de visão](../visao/doc-visao.md)
+- [Modelo de casos de uso](../cdu/cdu.md)

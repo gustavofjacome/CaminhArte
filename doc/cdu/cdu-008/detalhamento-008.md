@@ -27,6 +27,11 @@
 |  | 6.2 - O sistema mantém o evento sem alterações. |
 
 
+
+## Diagrama de Atividade
+
+![Diagrama de atividade do CDU-008](../imgs/diagrama-atividades/CDU008/atividade-008.png)
+
 > *Obs. as seções a seguir apenas serão utilizadas na segunda unidade do PDSWeb (segundo orientações do gerente do projeto).*
 
 ## **Diagrama de Interação (Sequência ou Comunicação)**
@@ -36,3 +41,8 @@
 ## **Diagrama de Classes de Projeto**
 
 > *Substituir pela imagem contendo as classes (modelo, visão e templates) que implementam o respectivo CDU...*
+
+
+---
+
+[← Voltar para o modelo de casos de uso](../cdu.md)

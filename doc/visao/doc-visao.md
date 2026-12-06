@@ -56,17 +56,17 @@ O sistema contará com dois tipos de usuários: organizadores, que terão acesso
 
 | Código | Nome | Descrição | Prioridade |
 | :---: | :---: | :---: | :---: |
-| F01 | Autenticação do organizador | O sistema deverá permitir que os organizadores realizem login para acessar as funcionalidades administrativas. | Alta |
-| F02 | Cadastro de eventos | O sistema deverá permitir que os organizadores cadastrem eventos, informando título, descrição, local, data, horário e quantidade de vagas. | Alta |
-| F03 | Edição de eventos | O sistema deverá permitir que os organizadores editem as informações dos eventos cadastrados. | Alta |
-| F04 | Cancelamento de eventos | O sistema deverá permitir que os organizadores cancelem eventos cadastrados. | Alta |
-| F05 | Listagem de eventos | O sistema deverá permitir que os participantes visualizem os eventos disponíveis para inscrição. | Alta |
-| F06 | Detalhes do evento | O sistema deverá permitir que os participantes consultem as informações detalhadas de cada evento. | Alta |
-| F07 | Inscrição em eventos | O sistema deverá permitir que os participantes realizem inscrições nos eventos por meio de um formulário. | Alta |
-| F08 | Listagem de participantes | O sistema deverá permitir que os organizadores visualizem a lista de participantes inscritos em cada evento. | Alta |
-| F09 | Controle de inscritos | O sistema deverá permitir que os organizadores acompanhem a quantidade de participantes inscritos em cada evento. | Alta |
-| F10 | Controle de vagas | O sistema deverá exibir a quantidade de vagas disponíveis para cada evento. | Alta |
-| F11 | Remoção de inscrições | O sistema deverá permitir que os organizadores removam inscrições de participantes. | Média |
+| F01 | Autenticação do organizador | O sistema deverá permitir que os organizadores realizem login para acessar as funcionalidades administrativas. ([CDU-004](../cdu/cdu-004/detalhamento-004.md)) | Alta |
+| F02 | Cadastro de eventos | O sistema deverá permitir que os organizadores cadastrem eventos, informando título, descrição, local, data, horário e quantidade de vagas. ([CDU-005](../cdu/cdu-005/detalhamento-005.md)) | Alta |
+| F03 | Edição de eventos | O sistema deverá permitir que os organizadores editem as informações dos eventos cadastrados. ([CDU-007](../cdu/cdu-007/detalhamento-007.md)) | Alta |
+| F04 | Cancelamento de eventos | O sistema deverá permitir que os organizadores cancelem eventos cadastrados. ([CDU-008](../cdu/cdu-008/detalhamento-008.md)) | Alta |
+| F05 | Listagem de eventos | O sistema deverá permitir que os participantes visualizem os eventos disponíveis para inscrição. ([CDU-001](../cdu/cdu-001/detalhamento-001.md)) | Alta |
+| F06 | Detalhes do evento | O sistema deverá permitir que os participantes consultem as informações detalhadas de cada evento. ([CDU-002](../cdu/cdu-002/detalhamento-002.md)) | Alta |
+| F07 | Inscrição em eventos | O sistema deverá permitir que os participantes realizem inscrições nos eventos por meio de um formulário. ([CDU-003](../cdu/cdu-003/detalhamento-003.md)) | Alta |
+| F08 | Listagem de participantes | O sistema deverá permitir que os organizadores visualizem a lista de participantes inscritos em cada evento. ([CDU-009](../cdu/cdu-009/detalhamento-009.md)) | Alta |
+| F09 | Controle de inscritos | O sistema deverá permitir que os organizadores acompanhem a quantidade de participantes inscritos em cada evento. ([CDU-010](../cdu/cdu-010/detalhamento-010.md)) | Alta |
+| F10 | Controle de vagas | O sistema deverá exibir a quantidade de vagas disponíveis para cada evento. ([CDU-002](../cdu/cdu-002/detalhamento-002.md), [CDU-003](../cdu/cdu-003/detalhamento-003.md)) | Alta |
+| F11 | Remoção de inscrições | O sistema deverá permitir que os organizadores removam inscrições de participantes. ([CDU-012](../cdu/cdu-012/detalhamento-012.md)) | Média |
 
 ## 9. Requisitos não-funcionais
 
@@ -80,3 +80,9 @@ O sistema contará com dois tipos de usuários: organizadores, que terão acesso
 | NF06 | Desempenho | O sistema deverá apresentar tempo de resposta adequado durante consultas e inscrições. | Desempenho | Obrigatório |
 | NF07 | Compatibilidade | O sistema deverá funcionar nos principais navegadores web modernos. | Compatibilidade | Obrigatório |
 | NF08 | Privacidade | O sistema deverá proteger os dados pessoais dos participantes, respeitando a Lei Geral de Proteção de Dados (LGPD). | Privacidade | Obrigatório |
+## Documentos relacionados
+
+- [Modelo de Casos de Uso](../cdu/cdu.md)
+- [Modelo de Domínio](../dominio/dominio.md)
+- [Protótipos de interface](../prototipos/prototipos.md)
+- [Documentação geral](../documentacao.md)

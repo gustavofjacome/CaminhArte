@@ -35,6 +35,11 @@
 |  | 3.1 - O sistema informa que a inscrição não foi encontrada e atualiza a listagem. |
 
 
+
+## Diagrama de Atividade
+
+![Diagrama de atividade do CDU-012](../imgs/diagrama-atividades/CDU012/atividade-012.png)
+
 > *Obs. as seções a seguir apenas serão utilizadas na segunda unidade do PDSWeb (segundo orientações do gerente do projeto).*
 
 ## **Diagrama de Interação (Sequência ou Comunicação)**
@@ -44,3 +49,8 @@
 ## **Diagrama de Classes de Projeto**
 
 > *Substituir pela imagem contendo as classes (modelo, visão e templates) que implementam o respectivo CDU...*
+
+
+---
+
+[← Voltar para o modelo de casos de uso](../cdu.md)
