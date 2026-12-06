@@ -2,7 +2,7 @@
 
 ## 1. Diagrama de Casos de Uso
 
-Imagem...
+![Diagrama-CDU](/doc/cdu/imgs/diagrama-cdu.png)
 
 ## 2. Listagem dos detalhamentos dos casos de uso
 
