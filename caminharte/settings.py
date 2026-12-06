@@ -9,18 +9,14 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.environ.get(
-    "DJANGO_SECRET_KEY",
-    "django-insecure-caminharte-desenvolvimento-apenas-nao-use-em-producao",
-)
+# Segurança: ler variáveis de ambiente (nunca hardcode de senhas/chaves)
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", None)
 
-DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
+DEBUG = os.environ.get("DJANGO_DEBUG", "False").lower() == "true"
 
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.environ.get(
-        "DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,0.0.0.0,testserver"
-    ).split(",")
+    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",")
     if host.strip()
 ]
 
@@ -72,9 +68,12 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = "caminharte.wsgi.application"
+ASGI_APPLICATION = "caminharte.asgi.application"
 
 # Database
+# https://docs.djangoproject.com/en/5.0/ref/settings/#databases
 
+# Em produção o Render.com fornece DATABASE_URL; em desenvolvimento usa SQLite
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
@@ -82,50 +81,20 @@ DATABASES = {
     }
 }
 
-# Authentication
-
-AUTH_USER_MODEL = "usuarios.Organizador"
-
-AUTH_PASSWORD_VALIDATORS = [
-    {
-        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
-        "OPTIONS": {"min_length": 6},
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
-    },
-]
-
-LOGIN_URL = "login"
-LOGIN_REDIRECT_URL = "painel:dashboard"
-LOGOUT_REDIRECT_URL = "core:home"
-
-# Internationalization
-
-LANGUAGE_CODE = "pt-br"
-
-TIME_ZONE = "America/Fortaleza"
-
-USE_I18N = True
-
-USE_TZ = True
-
 # Static files (CSS, JavaScript, Images)
+# https://docs.djangoproject.com/en/5.0/howto/static-files/
 
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+# Media files
+# Em produção usará Cloudinary (configurado via variáveis de ambiente)
+# Em desenvolvimento usa arquivos locais
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
-DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+DEFAULT_AUTO_FIELD = "django.contrib.auth.models.BigAutoField"
 
 # E-mail (usado apenas em desenvolvimento)
 

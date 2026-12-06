@@ -14,6 +14,7 @@ class OrganizadorManager(BaseUserManager):
 
     def create_user(self, email, password=None, **extra_fields):
         email = self._normalizar_email(email)
+        extra_fields.setdefault("is_staff", False)
         extra_fields.setdefault("is_active", True)
 
         user = self.model(email=email, **extra_fields)

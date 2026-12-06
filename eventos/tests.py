@@ -24,6 +24,7 @@ class BaseEventosTestCase(TestCase):
             email="organizador@teste.com",
             password="senha123",
             nome="Organizador Teste",
+            is_staff=True,
         )
 
     def dados_evento(self, **alteracoes):
@@ -346,6 +347,37 @@ class EventosViewsTests(BaseEventosTestCase):
         resposta = self.client.get(reverse("painel:dashboard"))
         self.assertEqual(resposta.status_code, 302)
         self.assertIn(reverse("login"), resposta.url)
+
+    def test_painel_bloqueia_usuario_sem_permissao_administrativa(self):
+        visitante = Organizador.objects.create_user(
+            email="visitante@teste.com",
+            password="senha123",
+            nome="Visitante",
+        )
+        self.client.force_login(visitante)
+
+        resposta = self.client.get(reverse("painel:dashboard"))
+
+        self.assertEqual(resposta.status_code, 403)
+
+    def test_login_rejeita_usuario_sem_permissao_administrativa(self):
+        Organizador.objects.create_user(
+            email="visitante@teste.com",
+            password="senha123",
+            nome="Visitante",
+        )
+
+        resposta = self.client.post(
+            reverse("login"),
+            {
+                "username": "visitante@teste.com",
+                "password": "senha123",
+            },
+        )
+
+        self.assertEqual(resposta.status_code, 200)
+        self.assertContains(resposta, "não possui permissão")
+        self.assertNotIn("_auth_user_id", self.client.session)
 
     def test_login_do_organizador(self):
         resposta = self.client.post(

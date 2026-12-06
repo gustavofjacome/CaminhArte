@@ -5,7 +5,7 @@
 Sistema web para gerenciamento dos eventos do projeto de extensão **CaminArte**,
 que promove visitas a locais urbanos pouco explorados de Natal/RN.
 
-O sistema permite que organizadores cadastrem, editem e cancelem eventos e
+O sistema permite que administradores cadastrem, editem e cancelem eventos e
 acompanhem as inscrições, enquanto participantes consultam a agenda e realizam
 suas inscrições sem precisar criar conta.
 
@@ -14,7 +14,7 @@ suas inscrições sem precisar criar conta.
 - Página inicial com a agenda de eventos e indicadores do projeto
 - Listagem e detalhes dos eventos disponíveis
 - Inscrição pública em eventos, com validação de vagas, prazo e duplicidade
-- Cadastro e autenticação dos organizadores
+- Autenticação do administrador, com acesso restrito à gestão de eventos
 - Painel administrativo com indicadores, eventos e inscrições
 - Cadastro, edição e cancelamento de eventos
 - Lista de participantes por evento e quantidade de inscritos
@@ -40,7 +40,7 @@ negócio e acesso ao banco passa pela camada de **services**.
 CaminhArte/
 ├── caminharte/            # Configurações do projeto
 ├── core/                  # Página inicial
-├── usuarios/              # Organizadores e autenticação
+├── usuarios/              # Administradores e autenticação
 │   ├── models.py
 │   ├── views.py
 │   ├── services.py
@@ -86,7 +86,7 @@ python manage.py migrate
 python manage.py seed_dados
 ```
 
-O comando cria o organizador de acesso e alguns eventos com inscrições:
+O comando cria o administrador de acesso e alguns eventos com inscrições:
 
 ```text
 E-mail: organizador@caminharte.com
@@ -108,8 +108,12 @@ python manage.py runserver
 Acesse:
 
 - Site público: <http://127.0.0.1:8000/>
-- Painel do organizador: <http://127.0.0.1:8000/painel/login/>
+- Painel administrativo: <http://127.0.0.1:8000/painel/login/>
 - Administração do Django: <http://127.0.0.1:8000/admin/>
+
+O acesso ao painel é exclusivo para contas com permissão de administrador
+(`is_staff`). Não há cadastro público de contas: novos administradores devem ser
+criados pela administração do Django.
 
 ## Testes
 

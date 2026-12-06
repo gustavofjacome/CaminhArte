@@ -11,6 +11,7 @@ import os
 
 from django.core.asgi import get_asgi_application
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'caminharte.settings')
+# Usa configurações de produção se variável de ambiente não definida
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'caminharte.production')
 
 application = get_asgi_application()

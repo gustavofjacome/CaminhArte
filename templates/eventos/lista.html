@@ -22,12 +22,8 @@
                     <strong>{{ total_eventos }}</strong>
                     <span>evento{{ total_eventos|pluralize }} na agenda</span>
                 </div>
-                {% if user.is_authenticated %}
+                {% if user.is_staff %}
                     <a href="{% url 'painel:evento_novo' %}" class="btn btn-yellow">
-                        <i class="bi bi-calendar-plus me-1" aria-hidden="true"></i> Cadastrar evento
-                    </a>
-                {% else %}
-                    <a href="{% url 'login' %}" class="btn btn-yellow">
                         <i class="bi bi-calendar-plus me-1" aria-hidden="true"></i> Cadastrar evento
                     </a>
                 {% endif %}
@@ -46,14 +42,10 @@
             <div class="empty-state empty-state--large catalogue-empty">
                 <i class="bi bi-calendar-x" aria-hidden="true"></i>
                 <h2>Nenhum evento disponível no momento</h2>
-                <p>Estamos preparando novas caminhadas pelo CaminhArte. Volte em breve para conferir a agenda ou entre como organizador para publicar o primeiro evento.</p>
+                <p>Estamos preparando novas caminhadas pelo CaminhArte. Volte em breve para conferir a agenda.</p>
                 <div class="catalogue-empty__actions">
-                    {% if user.is_authenticated %}
+                    {% if user.is_staff %}
                         <a href="{% url 'painel:evento_novo' %}" class="btn btn-yellow">
-                            <i class="bi bi-calendar-plus me-1" aria-hidden="true"></i> Cadastrar evento
-                        </a>
-                    {% else %}
-                        <a href="{% url 'login' %}" class="btn btn-yellow">
                             <i class="bi bi-calendar-plus me-1" aria-hidden="true"></i> Cadastrar evento
                         </a>
                     {% endif %}

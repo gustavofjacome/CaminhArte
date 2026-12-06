@@ -62,18 +62,12 @@
                             <a class="nav-link {% if request.resolver_match.url_name == 'lista' %}active{% endif %}"
                                href="{% url 'eventos:lista' %}">Eventos</a>
                         </li>
-                        <li class="nav-item ms-lg-2">
-                            {% if user.is_authenticated %}
+                        {% if user.is_staff %}
+                            <li class="nav-item ms-lg-2">
                                 <a class="btn btn-yellow btn-sm" href="{% url 'painel:evento_novo' %}">
                                     <i class="bi bi-calendar-plus me-1"></i> Cadastrar evento
                                 </a>
-                            {% else %}
-                                <a class="btn btn-yellow btn-sm" href="{% url 'login' %}">
-                                    <i class="bi bi-calendar-plus me-1"></i> Cadastrar evento
-                                </a>
-                            {% endif %}
-                        </li>
-                        {% if user.is_authenticated %}
+                            </li>
                             <li class="nav-item">
                                 <a class="btn btn-brand-outline btn-sm" href="{% url 'painel:dashboard' %}">
                                     Minha gestão
@@ -91,11 +85,6 @@
                             <li class="nav-item ms-lg-2">
                                 <a class="btn btn-brand-outline btn-sm" href="{% url 'login' %}">
                                     Entrar
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="btn btn-brand btn-sm" href="{% url 'cadastro' %}">
-                                    Criar conta
                                 </a>
                             </li>
                         {% endif %}
@@ -134,7 +123,7 @@
                     <ul class="footer-links">
                         <li><a href="{% url 'core:home' %}">Início</a></li>
                         <li><a href="{% url 'eventos:lista' %}">Eventos cadastrados</a></li>
-                        <li><a href="{% url 'login' %}">Área do organizador</a></li>
+                        <li><a href="{% url 'login' %}">Acesso administrativo</a></li>
                     </ul>
                 </nav>
             </div>

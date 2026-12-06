@@ -22,14 +22,10 @@
             <a href="{% url 'eventos:lista' %}" class="btn btn-brand">
                 Ver eventos cadastrados <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
             </a>
-            {% if user.is_authenticated %}
+            {% if user.is_staff %}
                 <button type="button" class="btn btn-yellow" data-bs-toggle="modal" data-bs-target="#modalEvento">
                     <i class="bi bi-calendar-plus me-1" aria-hidden="true"></i> Cadastrar evento
                 </button>
-            {% else %}
-                <a href="{% url 'login' %}" class="btn btn-yellow">
-                    <i class="bi bi-calendar-plus me-1" aria-hidden="true"></i> Cadastrar evento
-                </a>
             {% endif %}
             <a href="#como-funciona" class="btn btn-brand-outline">Como funciona</a>
         </div>
@@ -77,8 +73,8 @@
             <div class="col-md-4">
                 <article class="step-card landing-step">
                     <span class="step-card__number" aria-hidden="true">03</span>
-                    <h3>Participe ou organize novas visitas</h3>
-                    <p>Organizadores cadastrados podem publicar novas caminhadas em poucos segundos diretamente pela plataforma.</p>
+                    <h3>Participe das visitas</h3>
+                    <p>Faça sua inscrição gratuitamente informando apenas seus dados, sem precisar criar conta na plataforma.</p>
                 </article>
             </div>
         </div>
@@ -111,14 +107,10 @@
                 <i class="bi bi-compass" aria-hidden="true"></i>
                 <h3>Nenhum evento cadastrado no momento</h3>
                 <p>Estamos preparando novas caminhadas pelo patrimônio potiguar. Volte em breve para conferir a agenda.</p>
-                {% if user.is_authenticated %}
+                {% if user.is_staff %}
                     <button type="button" class="btn btn-yellow" data-bs-toggle="modal" data-bs-target="#modalEvento">
                         <i class="bi bi-calendar-plus me-1" aria-hidden="true"></i> Cadastrar primeiro evento
                     </button>
-                {% else %}
-                    <a href="{% url 'login' %}" class="btn btn-yellow">
-                        <i class="bi bi-calendar-plus me-1" aria-hidden="true"></i> Sou organizador
-                    </a>
                 {% endif %}
             </div>
         {% endif %}
@@ -131,21 +123,19 @@
             <div>
                 <span class="eyebrow">Faça parte</span>
                 <h2>Cada caminhada é uma nova descoberta.</h2>
-                <p>Ajude a valorizar os espaços históricos e a arte de Natal. Entre como organizador para publicar novos encontros.</p>
+                <p>Valorize os espaços históricos e a arte de Natal participando das caminhadas gratuitas do projeto.</p>
             </div>
             <div class="invite-card__actions">
                 <a href="{% url 'eventos:lista' %}" class="btn btn-brand">Explore a agenda</a>
-                {% if user.is_authenticated %}
-                    <a href="{% url 'painel:dashboard' %}" class="btn btn-brand-outline">Área do organizador</a>
-                {% else %}
-                    <a href="{% url 'cadastro' %}" class="btn btn-brand-outline">Sou organizador</a>
+                {% if user.is_staff %}
+                    <a href="{% url 'painel:dashboard' %}" class="btn btn-brand-outline">Área administrativa</a>
                 {% endif %}
             </div>
         </div>
     </div>
 </section>
 
-{% if user.is_authenticated %}
+{% if user.is_staff %}
 <div class="modal fade" id="modalEvento" tabindex="-1" aria-labelledby="modalEventoTitulo" aria-hidden="true"
      data-open-on-load="{{ abrir_modal_evento|yesno:'true,false' }}">
     <div class="modal-dialog modal-dialog-centered modal-lg">

@@ -19,7 +19,7 @@ ORGANIZADOR_SENHA = "caminharte123"
 
 
 class Command(BaseCommand):
-    help = "Cria o organizador de demonstração e eventos de exemplo."
+    help = "Cria o administrador de demonstração e eventos de exemplo."
 
     def add_arguments(self, parser):
         parser.add_argument(
@@ -43,7 +43,11 @@ class Command(BaseCommand):
         )
         if criado:
             organizador.set_password(ORGANIZADOR_SENHA)
-            organizador.save()
+        # Garante que a conta de demonstração tenha acesso administrativo,
+        # inclusive quando já existia antes da restrição de acesso.
+        organizador.is_staff = True
+        organizador.is_superuser = True
+        organizador.save()
 
         agora = timezone.now()
 
@@ -198,5 +202,5 @@ class Command(BaseCommand):
             )
         )
         self.stdout.write(
-            f"Organizador: {ORGANIZADOR_EMAIL} | Senha: {ORGANIZADOR_SENHA}"
+            f"Administrador: {ORGANIZADOR_EMAIL} | Senha: {ORGANIZADOR_SENHA}"
         )

@@ -13,9 +13,9 @@
                          data-logo-light="{% static 'img/MarcaCaminharteHorizontal.svg' %}"
                          data-logo-dark="{% static 'img/MarcaCaminharteHorizontalBranca.svg' %}">
                 </a>
-                <span class="eyebrow">Área do organizador</span>
+                <span class="eyebrow">Área administrativa</span>
                 <h1>Gestão de eventos com mais clareza.</h1>
-                <p>Acesse sua conta para cadastrar caminhadas, informar detalhes e organizar cada encontro em Natal.</p>
+                <p>Acesse com o e-mail e a senha de administrador para cadastrar caminhadas, informar detalhes e organizar cada encontro em Natal.</p>
                 <ul>
                     <li><i class="bi bi-check-circle" aria-hidden="true"></i> Cadastro e gestão de caminhadas culturais</li>
                     <li><i class="bi bi-check-circle" aria-hidden="true"></i> Controle de vagas e ponto de encontro</li>
@@ -28,9 +28,9 @@
 
             <div class="auth-form-panel">
                 <div class="auth-form-heading">
-                    <span class="eyebrow">Área do organizador</span>
+                    <span class="eyebrow">Área administrativa</span>
                     <h2>Entrar na conta</h2>
-                    <p>Use o e-mail e a senha cadastrados para continuar.</p>
+                    <p>Use o e-mail e a senha do administrador para continuar.</p>
                 </div>
 
                 {% if form.non_field_errors %}
@@ -66,7 +66,7 @@
                 </form>
 
                 <p class="auth-form-footer">
-                    Ainda não possui conta? <a href="{% url 'cadastro' %}">Criar cadastro</a>
+                    O acesso é restrito à administração do CaminArte.
                 </p>
             </div>
         </div>

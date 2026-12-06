@@ -6,32 +6,29 @@ from .services import CredenciaisInvalidas, UsuarioService
 
 
 class UsuarioServiceTests(TestCase):
-    def test_registrar_organizador(self):
-        organizador = UsuarioService.get_instancia().registrar_organizador(
-            "novo@caminharte.com", "senha123", "Novo Organizador"
-        )
-
-        self.assertEqual(organizador.email, "novo@caminharte.com")
-        self.assertEqual(organizador.nome, "Novo Organizador")
-        self.assertTrue(organizador.check_password("senha123"))
-
-    def test_nao_permite_email_duplicado(self):
-        servico = UsuarioService.get_instancia()
-        servico.registrar_organizador("novo@caminharte.com", "senha123", "Novo")
-
-        with self.assertRaises(ValueError):
-            servico.registrar_organizador(
-                "NOVO@caminharte.com", "outrasenha", "Outro"
-            )
-
     def test_autenticar_com_senha_incorreta(self):
-        UsuarioService.get_instancia().registrar_organizador(
-            "novo@caminharte.com", "senha123", "Novo"
+        Organizador.objects.create_user(
+            email="admin@caminharte.com",
+            password="senha123",
+            nome="Admin",
+            is_staff=True,
         )
 
         with self.assertRaises(CredenciaisInvalidas):
             UsuarioService.get_instancia().autenticar(
-                None, "novo@caminharte.com", "senha-errada"
+                None, "admin@caminharte.com", "senha-errada"
+            )
+
+    def test_nao_autentica_usuario_sem_permissao_administrativa(self):
+        Organizador.objects.create_user(
+            email="visitante@caminharte.com",
+            password="senha123",
+            nome="Visitante",
+        )
+
+        with self.assertRaises(CredenciaisInvalidas):
+            UsuarioService.get_instancia().autenticar(
+                None, "visitante@caminharte.com", "senha123"
             )
 
     def test_modelo_tem_email_como_identificador(self):
@@ -40,55 +37,18 @@ class UsuarioServiceTests(TestCase):
         self.assertNotIn("username", nomes_de_campos)
 
 
-class CadastroOrganizadorViewTests(TestCase):
-    def test_tela_de_login_exibe_link_para_cadastro(self):
+class AcessoAdministrativoViewTests(TestCase):
+    def test_cadastro_publico_nao_existe(self):
+        resposta = self.client.get("/painel/cadastro/")
+
+        self.assertEqual(resposta.status_code, 404)
+
+    def test_tela_de_login_nao_exibe_link_para_cadastro(self):
         resposta = self.client.get(reverse("login"))
 
         self.assertEqual(resposta.status_code, 200)
-        self.assertContains(resposta, reverse("cadastro"))
-
-    def test_tela_de_cadastro_exibe_apenas_dados_do_organizador(self):
-        resposta = self.client.get(reverse("cadastro"))
-
-        self.assertEqual(resposta.status_code, 200)
-        self.assertEqual(
-            set(resposta.context["form"].fields),
-            {"nome", "email", "senha", "confirmar_senha"},
-        )
-
-    def test_cadastro_cria_organizador_e_redireciona_para_login(self):
-        resposta = self.client.post(
-            reverse("cadastro"),
-            {
-                "nome": "Nova Organizadora",
-                "email": "NOVA@exemplo.com",
-                "senha": "senha123",
-                "confirmar_senha": "senha123",
-            },
-        )
-
-        self.assertRedirects(
-            resposta, reverse("login"), fetch_redirect_response=False
-        )
-        organizador = Organizador.objects.get()
-        self.assertEqual(organizador.nome, "Nova Organizadora")
-        self.assertEqual(organizador.email, "nova@exemplo.com")
-        self.assertTrue(organizador.check_password("senha123"))
-
-    def test_cadastro_rejeita_senhas_diferentes(self):
-        resposta = self.client.post(
-            reverse("cadastro"),
-            {
-                "nome": "Nova Organizadora",
-                "email": "nova@exemplo.com",
-                "senha": "senha123",
-                "confirmar_senha": "senha456",
-            },
-        )
-
-        self.assertEqual(resposta.status_code, 200)
-        self.assertContains(resposta, "As senhas não coincidem.")
-        self.assertEqual(Organizador.objects.count(), 0)
+        self.assertNotContains(resposta, "Criar cadastro")
+        self.assertContains(resposta, "restrito à administração")
 
 
 class ContaViewTests(TestCase):
@@ -97,6 +57,7 @@ class ContaViewTests(TestCase):
             email="organizador@caminharte.com",
             password="senha-antiga-827",
             nome="Nome original",
+            is_staff=True,
         )
         self.client.force_login(self.usuario)
 

@@ -1,6 +1,5 @@
 from django.contrib import messages
 from django.contrib.auth import update_session_auth_hash
-from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import HttpResponseBadRequest
 from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
@@ -9,9 +8,9 @@ from django.views import View
 from .forms import (
     AlterarSenhaOrganizadorForm,
     AtualizarNomeOrganizadorForm,
-    CadastroOrganizadorForm,
     LoginForm,
 )
+from .mixins import AdminRequiredMixin
 from .services import CredenciaisInvalidas, UsuarioService
 
 
@@ -32,7 +31,7 @@ class LoginView(View):
         return None
 
     def get(self, request):
-        if request.user.is_authenticated:
+        if request.user.is_authenticated and request.user.is_staff:
             return redirect("painel:dashboard")
 
         return render(
@@ -79,43 +78,7 @@ class LogoutView(View):
         return redirect("core:home")
 
 
-class CadastroOrganizadorView(View):
-    template_name = "painel/cadastro.html"
-
-    def get(self, request):
-        if request.user.is_authenticated:
-            return redirect("painel:dashboard")
-        return render(
-            request,
-            self.template_name,
-            {"form": CadastroOrganizadorForm()},
-        )
-
-    def post(self, request):
-        if request.user.is_authenticated:
-            return redirect("painel:dashboard")
-
-        form = CadastroOrganizadorForm(request.POST)
-        if form.is_valid():
-            try:
-                UsuarioService.get_instancia().registrar_organizador(
-                    form.cleaned_data["email"],
-                    form.cleaned_data["senha"],
-                    form.cleaned_data["nome"],
-                )
-            except ValueError as erro:
-                form.add_error(None, str(erro))
-            else:
-                messages.success(
-                    request,
-                    "Conta criada com sucesso. Entre para acessar a área do organizador.",
-                )
-                return redirect("login")
-
-        return render(request, self.template_name, {"form": form})
-
-
-class ContaView(LoginRequiredMixin, View):
+class ContaView(AdminRequiredMixin, View):
     template_name = "painel/conta.html"
 
     def get(self, request):

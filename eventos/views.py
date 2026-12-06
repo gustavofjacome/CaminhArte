@@ -1,7 +1,8 @@
 from django.contrib import messages
-from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import redirect, render
 from django.views import View
+
+from usuarios.mixins import AdminRequiredMixin
 
 from .forms import EventoForm, InscricaoForm
 from .services import (
@@ -144,9 +145,8 @@ class InscricaoSucessoView(View):
 # ---------------------------------------------------------------------------
 # Área administrativa • Organizador
 # ---------------------------------------------------------------------------
-class PainelMixin(LoginRequiredMixin):
-    login_url = "login"
-    redirect_field_name = "next"
+class PainelMixin(AdminRequiredMixin):
+    """Restringe a gestão de eventos aos administradores do CaminArte."""
 
 
 class DashboardView(PainelMixin, View):
