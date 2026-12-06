@@ -2,25 +2,26 @@
 
 - **Ator principal**: Participante
 - **Atores secundários**: Nenhum
-- **Resumo**: Permitir que o participante visualize os eventos do CaminArte que estão disponíveis para inscrição.
+- **Resumo**: Permitir que o participante visualize os eventos do CaminArte disponíveis para inscrição.
 - **Pré-condição**: O sistema deverá estar acessível.
-- **Pós-Condição**: Os eventos disponíveis serão apresentados ao participante.
+- **Pós-Condição**: A lista de eventos disponíveis será apresentada ao participante.
 
 ## **Fluxo Principal**
 
 | Ações do ator | Ações do sistema |
 | :---: | :---: |
-| 1 - O participante acessa a página inicial do sistema. | |
-| | 2 - O sistema consulta os eventos disponíveis para inscrição. |
-| | 3 - O sistema apresenta a listagem dos eventos disponíveis. |
-| 4 - O participante visualiza os eventos listados. | |
+| 1 - O participante acessa a página inicial do sistema. |  |
+|  | 2 - O sistema consulta os eventos disponíveis para inscrição. |
+|  | 3 - O sistema apresenta a lista de eventos disponíveis. |
+| 4 - O participante visualiza os eventos apresentados. |  |
 
 ## **Fluxo Alternativo I - Não existem eventos disponíveis**
 
 | Ações do ator | Ações do sistema |
 | :---: | :---: |
-| | 1.1 - O sistema verifica que não existem eventos disponíveis. |
-| | 1.2 - O sistema informa que não há eventos disponíveis no momento. |
+|  | 1.1 - O sistema identifica que não existem eventos disponíveis. |
+|  | 1.2 - O sistema informa que não há eventos disponíveis no momento. |
+
 
 > *Obs. as seções a seguir apenas serão utilizadas na segunda unidade do PDSWeb (segundo orientações do gerente do projeto).*
 

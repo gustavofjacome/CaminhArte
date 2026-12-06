@@ -10,18 +10,19 @@
 
 | Ações do ator | Ações do sistema |
 | :---: | :---: |
-| 1 - O participante acessa a listagem de eventos. | |
-| 2 - O participante seleciona um evento. | |
-| | 3 - O sistema recupera as informações do evento selecionado. |
-| | 4 - O sistema apresenta título, descrição, local, data, horário e vagas disponíveis. |
-| 5 - O participante consulta os detalhes apresentados. | |
+| 1 - O participante acessa a lista de eventos. |  |
+| 2 - O participante seleciona um evento. |  |
+|  | 3 - O sistema recupera as informações do evento selecionado. |
+|  | 4 - O sistema apresenta título, descrição, local, data, horário e vagas disponíveis. |
+| 5 - O participante consulta os detalhes apresentados. |  |
 
 ## **Fluxo Alternativo I - Evento não encontrado ou indisponível**
 
 | Ações do ator | Ações do sistema |
 | :---: | :---: |
-| 2.1 - O participante seleciona um evento que não está mais disponível. | |
-| | 2.2 - O sistema informa que o evento não está disponível e apresenta sua situação atual, quando aplicável. |
+| 2.1 - O participante seleciona um evento que não está mais disponível. |  |
+|  | 2.2 - O sistema informa que o evento não foi encontrado ou não está disponível. |
+
 
 > *Obs. as seções a seguir apenas serão utilizadas na segunda unidade do PDSWeb (segundo orientações do gerente do projeto).*
 
