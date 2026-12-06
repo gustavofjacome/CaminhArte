@@ -1,0 +1,194 @@
+{% extends "painel/base_painel.html" %}
+
+{% block title %}Painel • CaminArte{% endblock %}
+{% block painel_titulo %}Visão geral{% endblock %}
+{% block painel_subtitulo %}Acompanhe os eventos e as inscrições do CaminArte.{% endblock %}
+
+{% block painel_acoes %}
+    <a href="{% url 'painel:evento_novo' %}" class="btn btn-brand">
+        <i class="bi bi-plus-lg me-1"></i> Novo evento
+    </a>
+{% endblock %}
+
+{% block painel_conteudo %}
+<div class="row g-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card">
+            <div class="metric-card__icon metric-card__icon--blue"><i class="bi bi-calendar2-check"></i></div>
+            <div>
+                <span>Eventos abertos</span>
+                <strong>{{ estatisticas.eventos_abertos }}</strong>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card">
+            <div class="metric-card__icon metric-card__icon--yellow"><i class="bi bi-people"></i></div>
+            <div>
+                <span>Inscrições ativas</span>
+                <strong>{{ estatisticas.total_inscricoes }}</strong>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card">
+            <div class="metric-card__icon metric-card__icon--teal"><i class="bi bi-person-heart"></i></div>
+            <div>
+                <span>Participantes</span>
+                <strong>{{ estatisticas.participantes_unicos }}</strong>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card">
+            <div class="metric-card__icon metric-card__icon--navy"><i class="bi bi-flag"></i></div>
+            <div>
+                <span>Eventos realizados</span>
+                <strong>{{ estatisticas.eventos_realizados }}</strong>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-1">
+    <div class="col-xl-5">
+        <div class="panel-card h-100">
+            <div class="panel-card__header">
+                <h2>Próximo evento</h2>
+                <a href="{% url 'painel:eventos' %}" class="link-simples">Ver todos</a>
+            </div>
+
+            {% with proximo=estatisticas.proximo_evento %}
+                {% if proximo %}
+                    <div class="proximo-evento">
+                        <div class="proximo-evento__date">
+                            <strong>{{ proximo.dia }}</strong>
+                            <span>{{ proximo.mes }}</span>
+                        </div>
+                        <div class="proximo-evento__info">
+                            <span class="status-badge status-{{ proximo.status_css }}">{{ proximo.status_exibicao }}</span>
+                            <h3>{{ proximo.titulo }}</h3>
+                            <p><i class="bi bi-geo-alt me-1"></i> {{ proximo.local }}</p>
+                            <p><i class="bi bi-clock me-1"></i> {{ proximo.hora }} • {{ proximo.data_hora|date:"d/m/Y" }}</p>
+                        </div>
+                    </div>
+
+                    <div class="proximo-evento__vagas">
+                        <div class="d-flex justify-content-between">
+                            <span>{{ proximo.inscritos_ativos }} de {{ proximo.quantidade_maxima_vagas }} vagas preenchidas</span>
+                            <strong>{{ proximo.percentual_ocupacao }}%</strong>
+                        </div>
+                        <div class="progress" role="progressbar" aria-label="Ocupação do próximo evento" aria-valuenow="{{ proximo.percentual_ocupacao }}" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" style="width: {{ proximo.percentual_ocupacao }}%"></div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <a href="{% url 'painel:evento_participantes' proximo.pk %}" class="btn btn-brand btn-sm">
+                            Ver participantes
+                        </a>
+                        <a href="{% url 'painel:evento_editar' proximo.pk %}" class="btn btn-light btn-sm">
+                            Editar evento
+                        </a>
+                    </div>
+                {% else %}
+                    <div class="empty-state empty-state--compact">
+                        <i class="bi bi-calendar-plus"></i>
+                        <h3>Nenhum evento futuro</h3>
+                        <p>Cadastre uma nova caminhada para começar.</p>
+                        <a href="{% url 'painel:evento_novo' %}" class="btn btn-brand btn-sm">Cadastrar evento</a>
+                    </div>
+                {% endif %}
+            {% endwith %}
+        </div>
+    </div>
+
+    <div class="col-xl-7">
+        <div class="panel-card h-100">
+            <div class="panel-card__header">
+                <h2>Últimas inscrições</h2>
+                <a href="{% url 'painel:inscricoes' %}" class="link-simples">Ver todas</a>
+            </div>
+
+            {% if ultimas_inscricoes %}
+                <div class="inscricao-feed">
+                    {% for inscricao in ultimas_inscricoes %}
+                        <div class="inscricao-feed__item">
+                            <div class="inscricao-feed__avatar">
+                                {{ inscricao.participante.nome|slice:":1"|upper }}
+                            </div>
+                            <div class="inscricao-feed__info">
+                                <strong>{{ inscricao.participante.nome }}</strong>
+                                <span>{{ inscricao.evento.titulo }}</span>
+                            </div>
+                            <div class="inscricao-feed__data">
+                                {{ inscricao.data_inscricao|date:"d/m" }}<br>
+                                <small>{{ inscricao.data_inscricao|date:"H:i" }}</small>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state empty-state--compact">
+                    <i class="bi bi-inbox"></i>
+                    <h3>Nenhuma inscrição registrada</h3>
+                    <p>As inscrições aparecerão aqui assim que os participantes se cadastrarem.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="panel-card mt-4">
+    <div class="panel-card__header">
+        <h2>Eventos recentes</h2>
+        <a href="{% url 'painel:eventos' %}" class="link-simples">Gerenciar eventos</a>
+    </div>
+
+    {% if ultimos_eventos %}
+        <div class="table-responsive">
+            <table class="table table-painel align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Evento</th>
+                        <th>Data</th>
+                        <th>Situação</th>
+                        <th>Inscritos</th>
+                        <th class="text-end">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for evento in ultimos_eventos %}
+                        <tr>
+                            <td>
+                                <strong>{{ evento.titulo }}</strong>
+                                <small class="d-block text-muted">{{ evento.local }}</small>
+                            </td>
+                            <td>{{ evento.data_hora|date:"d/m/Y" }}<small class="d-block text-muted">{{ evento.hora }}</small></td>
+                            <td><span class="status-badge status-{{ evento.status_css }}">{{ evento.status_exibicao }}</span></td>
+                            <td>
+                                <span class="badge-soft">{{ evento.inscritos_ativos }}/{{ evento.quantidade_maxima_vagas }}</span>
+                            </td>
+                            <td class="text-end">
+                                <a href="{% url 'painel:evento_participantes' evento.pk %}" class="btn btn-icon" title="Participantes">
+                                    <i class="bi bi-people"></i>
+                                </a>
+                                <a href="{% url 'painel:evento_editar' evento.pk %}" class="btn btn-icon" title="Editar">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state empty-state--compact">
+            <i class="bi bi-calendar2-plus"></i>
+            <h3>Nenhum evento cadastrado</h3>
+            <p>Comece cadastrando a primeira caminhada do CaminArte.</p>
+            <a href="{% url 'painel:evento_novo' %}" class="btn btn-brand btn-sm">Cadastrar evento</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

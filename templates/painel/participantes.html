@@ -1,0 +1,109 @@
+{% extends "painel/base_painel.html" %}
+
+{% block title %}Participantes • Painel CaminArte{% endblock %}
+{% block painel_titulo %}Participantes inscritos{% endblock %}
+{% block painel_subtitulo %}{{ evento.titulo }}{% endblock %}
+
+{% block painel_acoes %}
+    <a href="{% url 'painel:evento_editar' evento.pk %}" class="btn btn-light">
+        <i class="bi bi-pencil me-1"></i> Editar
+    </a>
+    <a href="{% url 'painel:eventos' %}" class="btn btn-light">
+        <i class="bi bi-arrow-left me-1"></i> Voltar
+    </a>
+{% endblock %}
+
+{% block painel_conteudo %}
+<div class="panel-card mb-4">
+    <div class="evento-resumo-admin">
+        <div class="evento-resumo-admin__date">
+            <strong>{{ evento.dia }}</strong>
+            <span>{{ evento.mes }}</span>
+        </div>
+        <div class="evento-resumo-admin__info">
+            <span class="status-badge status-{{ evento.status_css }}">{{ evento.status_exibicao }}</span>
+            <h2>{{ evento.titulo }}</h2>
+            <p>
+                <span><i class="bi bi-calendar-event me-1"></i>{{ evento.data_hora|date:"d/m/Y" }} às {{ evento.hora }}</span>
+                <span><i class="bi bi-geo-alt me-1"></i>{{ evento.local }}</span>
+            </p>
+        </div>
+        <div class="evento-resumo-admin__vagas">
+            <div class="mini-metric">
+                <span>Inscritos</span>
+                <strong>{{ total_inscritos }}</strong>
+            </div>
+            <div class="mini-metric">
+                <span>Capacidade</span>
+                <strong>{{ evento.quantidade_maxima_vagas }}</strong>
+            </div>
+            <div class="mini-metric">
+                <span>Disponíveis</span>
+                <strong>{{ evento.vagas_disponiveis }}</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="progress mt-3" role="progressbar" aria-label="Ocupação do evento"
+         aria-valuenow="{{ evento.percentual_ocupacao }}" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar" style="width: {{ evento.percentual_ocupacao }}%"></div>
+    </div>
+</div>
+
+<div class="panel-card">
+    <div class="panel-card__header panel-card__header--wrap">
+        <h2>Lista de participantes</h2>
+        <span class="badge-soft">{{ total_inscritos }} inscrito{{ total_inscritos|pluralize }}</span>
+    </div>
+
+    {% if inscricoes %}
+        <div class="table-responsive">
+            <table class="table table-painel align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Participante</th>
+                        <th>Contato</th>
+                        <th>Inscrição</th>
+                        <th class="text-end">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for inscricao in inscricoes %}
+                        <tr>
+                            <td>
+                                <div class="pessoa-cell">
+                                    <div class="pessoa-cell__avatar">{{ inscricao.participante.nome|slice:":1"|upper }}</div>
+                                    <div>
+                                        <strong>{{ inscricao.participante.nome }}</strong>
+                                        <small class="d-block text-muted">#{{ inscricao.pk|stringformat:"05d" }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <a href="mailto:{{ inscricao.participante.email }}">{{ inscricao.participante.email }}</a>
+                                <small class="d-block text-muted">{{ inscricao.participante.telefone|default:"Sem telefone" }}</small>
+                            </td>
+                            <td>{{ inscricao.data_inscricao|date:"d/m/Y" }}<small class="d-block text-muted">{{ inscricao.data_inscricao|date:"H:i" }}</small></td>
+                            <td class="text-end">
+                                <a href="{% url 'painel:inscricao_remover' inscricao.pk %}"
+                                   class="btn btn-icon btn-icon--danger" title="Remover inscrição">
+                                    <i class="bi bi-trash3"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state empty-state--large">
+            <i class="bi bi-person-x"></i>
+            <h3>Nenhum participante inscrito</h3>
+            <p>Este evento ainda não possui inscrições. Compartilhe a página do evento para divulgar.</p>
+            <a href="{% url 'eventos:detalhe' evento.pk %}" target="_blank" rel="noopener" class="btn btn-light">
+                <i class="bi bi-box-arrow-up-right me-1"></i> Abrir página pública
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

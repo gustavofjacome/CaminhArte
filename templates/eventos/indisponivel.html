@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Evento indisponível • CaminArte{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="empty-state empty-state--large">
+            <i class="bi bi-calendar2-x"></i>
+            <h1>Evento indisponível</h1>
+            <p>{{ mensagem }}</p>
+            <div class="d-flex flex-wrap gap-3 justify-content-center">
+                <a href="{% url 'eventos:lista' %}" class="btn btn-brand">
+                    Ver eventos disponíveis
+                </a>
+                <a href="{% url 'core:home' %}" class="btn btn-light">
+                    Página inicial
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ evento.titulo }} • CaminArte{% endblock %}
+
+{% block content %}
+<section class="detail-hero">
+    {% if evento.imagem %}
+        <div class="detail-hero__image" style="background-image: url('{{ evento.imagem.url }}');"></div>
+    {% else %}
+        <div class="detail-hero__image detail-hero__image--placeholder">
+            <i class="bi bi-signpost-2"></i>
+        </div>
+    {% endif %}
+    <div class="detail-hero__overlay"></div>
+    <div class="container detail-hero__content">
+        <nav aria-label="breadcrumb" class="breadcrumb-wrap">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Início</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'eventos:lista' %}">Eventos</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ evento.titulo }}</li>
+            </ol>
+        </nav>
+        <span class="status-badge status-{{ evento.status_css }}">{{ evento.status_exibicao }}</span>
+        <h1>{{ evento.titulo }}</h1>
+        <div class="detail-hero__meta">
+            <span><i class="bi bi-calendar-event"></i> {{ evento.data_hora|date:"d \d\e F \d\e Y" }}</span>
+            <span><i class="bi bi-geo-alt"></i> {{ evento.local }}</span>
+            <span><i class="bi bi-clock"></i> {{ evento.hora }}</span>
+        </div>
+    </div>
+</section>
+
+<section class="section section--tight">
+    <div class="container">
+        <div class="row g-4 g-lg-5">
+            <div class="col-lg-8">
+                <div class="detail-card">
+                    <div class="info-grid">
+                        <div class="info-tile">
+                            <i class="bi bi-calendar3"></i>
+                            <div>
+                                <span>Data e horário</span>
+                                <strong>{{ evento.data_hora|date:"d/m/Y" }} às {{ evento.hora }}</strong>
+                            </div>
+                        </div>
+                        <div class="info-tile">
+                            <i class="bi bi-hourglass-split"></i>
+                            <div>
+                                <span>Duração estimada</span>
+                                <strong>{{ evento.duracao_estimada }} minutos</strong>
+                            </div>
+                        </div>
+                        <div class="info-tile">
+                            <i class="bi bi-geo-alt"></i>
+                            <div>
+                                <span>Local</span>
+                                <strong>{{ evento.local }}</strong>
+                            </div>
+                        </div>
+                        <div class="info-tile">
+                            <i class="bi bi-pin-map"></i>
+                            <div>
+                                <span>Ponto de encontro</span>
+                                <strong>{{ evento.ponto_encontro|default:"A definir" }}</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h2>Sobre a caminhada</h2>
+                        <div class="detail-description">
+                            {{ evento.descricao|linebreaks }}
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h2>Informações importantes</h2>
+                        <div class="notice-list">
+                            <div class="notice-item">
+                                <i class="bi bi-clock-history"></i>
+                                <p>Chegue ao ponto de encontro com alguns minutos de antecedência.</p>
+                            </div>
+                            <div class="notice-item">
+                                <i class="bi bi-water"></i>
+                                <p>Leve água, protetor solar e calçado confortável para caminhar.</p>
+                            </div>
+                            <div class="notice-item">
+                                <i class="bi bi-telephone"></i>
+                                <p>Em caso de imprevisto, entre em contato com a organização do evento.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="detail-organizer">
+                        <i class="bi bi-person-badge me-1"></i>
+                        Organização: {{ evento.organizador.nome_exibicao }}
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <aside class="inscricao-card">
+                    <div class="inscricao-card__date">
+                        <strong>{{ evento.dia }}</strong>
+                        <span>{{ evento.mes }}</span>
+                    </div>
+
+                    <h2>Garanta sua vaga</h2>
+
+                    <div class="inscricao-card__vagas">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span>Vagas preenchidas</span>
+                            <strong>{{ evento.inscritos_ativos }}/{{ evento.quantidade_maxima_vagas }}</strong>
+                        </div>
+                        <div class="progress" role="progressbar" aria-label="Ocupação das vagas"
+                             aria-valuenow="{{ evento.percentual_ocupacao }}" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" style="width: {{ evento.percentual_ocupacao }}%"></div>
+                        </div>
+                        <small>
+                            {% if evento.vagas_disponiveis %}
+                                Restam {{ evento.vagas_disponiveis }} vaga{{ evento.vagas_disponiveis|pluralize }} disponível{{ evento.vagas_disponiveis|pluralize }}
+                            {% else %}
+                                Todas as vagas foram preenchidas
+                            {% endif %}
+                        </small>
+                    </div>
+
+                    <div class="inscricao-card__prazo">
+                        <i class="bi bi-alarm"></i>
+                        <div>
+                            <span>Inscrições até</span>
+                            <strong>{{ evento.data_fim_inscricao|date:"d/m/Y \à\s H:i" }}</strong>
+                        </div>
+                    </div>
+
+                    {% if evento.inscricoes_abertas %}
+                        <a href="{% url 'eventos:inscricao' evento.pk %}" class="btn btn-brand btn-lg w-100">
+                            Inscrever-se <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    {% else %}
+                        <button class="btn btn-secondary btn-lg w-100" disabled>
+                            {{ evento.status_exibicao }}
+                        </button>
+                    {% endif %}
+
+                    <p class="inscricao-card__aviso">
+                        <i class="bi bi-shield-check me-1"></i>
+                        Seus dados são usados apenas para a organização do evento.
+                    </p>
+                </aside>
+            </div>
+        </div>
+
+        <div class="detail-back">
+            <a href="{% url 'eventos:lista' %}" class="btn btn-light">
+                <i class="bi bi-arrow-left me-1"></i> Voltar para os eventos
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

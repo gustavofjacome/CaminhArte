@@ -1,0 +1,91 @@
+{% extends "painel/base_painel.html" %}
+
+{% block title %}Inscrições • Painel CaminArte{% endblock %}
+{% block painel_titulo %}Inscrições{% endblock %}
+{% block painel_subtitulo %}Consulte os registros de inscrição de todos os eventos.{% endblock %}
+
+{% block painel_acoes %}
+    <a href="{% url 'painel:eventos' %}" class="btn btn-light">
+        <i class="bi bi-calendar2-week me-1"></i> Ver eventos
+    </a>
+{% endblock %}
+
+{% block painel_conteudo %}
+<div class="panel-card">
+    <div class="panel-card__header panel-card__header--wrap">
+        <h2>Todas as inscrições <span class="badge-soft ms-2">{{ total }}</span></h2>
+
+        <form method="get" class="painel-busca" role="search">
+            <i class="bi bi-search"></i>
+            <input type="search" name="q" value="{{ busca }}" class="form-control"
+                   placeholder="Buscar por participante, e-mail ou evento..." aria-label="Buscar inscrições">
+            {% if busca %}
+                <a href="{% url 'painel:inscricoes' %}" class="painel-busca__limpar" title="Limpar busca">
+                    <i class="bi bi-x-lg"></i>
+                </a>
+            {% endif %}
+        </form>
+    </div>
+
+    {% if inscricoes %}
+        <div class="table-responsive">
+            <table class="table table-painel align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Participante</th>
+                        <th>Evento</th>
+                        <th>Data da inscrição</th>
+                        <th class="text-end">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for inscricao in inscricoes %}
+                        <tr>
+                            <td>
+                                <div class="pessoa-cell">
+                                    <div class="pessoa-cell__avatar">{{ inscricao.participante.nome|slice:":1"|upper }}</div>
+                                    <div>
+                                        <strong>{{ inscricao.participante.nome }}</strong>
+                                        <small class="d-block text-muted">{{ inscricao.participante.email }} • {{ inscricao.participante.telefone|default:"sem telefone" }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <a href="{% url 'painel:evento_participantes' inscricao.evento.pk %}" class="link-evento">
+                                    {{ inscricao.evento.titulo }}
+                                </a>
+                                <small class="d-block text-muted">
+                                    {{ inscricao.evento.data_hora|date:"d/m/Y" }} • {{ inscricao.evento.local }}
+                                </small>
+                            </td>
+                            <td>
+                                {{ inscricao.data_inscricao|date:"d/m/Y" }}
+                                <small class="d-block text-muted">{{ inscricao.data_inscricao|date:"H:i" }}</small>
+                            </td>
+                            <td class="text-end">
+                                <a href="{% url 'painel:inscricao_remover' inscricao.pk %}"
+                                   class="btn btn-icon btn-icon--danger" title="Remover inscrição">
+                                    <i class="bi bi-trash3"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state empty-state--large">
+            <i class="bi bi-inbox"></i>
+            {% if busca %}
+                <h3>Nenhuma inscrição encontrada</h3>
+                <p>Não encontramos registros para “{{ busca }}”. Tente outro termo.</p>
+                <a href="{% url 'painel:inscricoes' %}" class="btn btn-light">Limpar busca</a>
+            {% else %}
+                <h3>Nenhuma inscrição registrada</h3>
+                <p>As inscrições realizadas nos eventos aparecerão aqui.</p>
+                <a href="{% url 'painel:eventos' %}" class="btn btn-brand">Ver eventos</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

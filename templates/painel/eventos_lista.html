@@ -1,0 +1,102 @@
+{% extends "painel/base_painel.html" %}
+
+{% block title %}Eventos • Painel CaminArte{% endblock %}
+{% block painel_titulo %}Eventos{% endblock %}
+{% block painel_subtitulo %}Consulte, edite e cancele os eventos cadastrados.{% endblock %}
+
+{% block painel_acoes %}
+    <a href="{% url 'painel:evento_novo' %}" class="btn btn-brand">
+        <i class="bi bi-plus-lg me-1"></i> Novo evento
+    </a>
+{% endblock %}
+
+{% block painel_conteudo %}
+<div class="panel-card">
+    <div class="panel-card__header panel-card__header--wrap">
+        <h2>Todos os eventos</h2>
+
+        <form method="get" class="painel-busca" role="search">
+            <i class="bi bi-search"></i>
+            <input type="search" name="q" value="{{ busca }}" class="form-control"
+                   placeholder="Buscar por título ou local..." aria-label="Buscar eventos">
+            {% if busca %}
+                <a href="{% url 'painel:eventos' %}" class="painel-busca__limpar" title="Limpar busca">
+                    <i class="bi bi-x-lg"></i>
+                </a>
+            {% endif %}
+        </form>
+    </div>
+
+    {% if eventos %}
+        <div class="table-responsive">
+            <table class="table table-painel align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Evento</th>
+                        <th>Data</th>
+                        <th>Situação</th>
+                        <th>Inscritos</th>
+                        <th class="text-end">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for evento in eventos %}
+                        <tr>
+                            <td>
+                                <strong>{{ evento.titulo }}</strong>
+                                <small class="d-block text-muted">
+                                    <i class="bi bi-geo-alt me-1"></i>{{ evento.local }}
+                                </small>
+                            </td>
+                            <td>
+                                {{ evento.data_hora|date:"d/m/Y" }}
+                                <small class="d-block text-muted">{{ evento.hora }} • {{ evento.duracao_estimada }} min</small>
+                            </td>
+                            <td>
+                                <span class="status-badge status-{{ evento.status_css }}">{{ evento.status_exibicao }}</span>
+                            </td>
+                            <td>
+                                <span class="badge-soft">{{ evento.inscritos_ativos }}/{{ evento.quantidade_maxima_vagas }}</span>
+                                <div class="progress progress--mini mt-1" role="progressbar"
+                                     aria-label="Ocupação de {{ evento.titulo }}"
+                                     aria-valuenow="{{ evento.percentual_ocupacao }}" aria-valuemin="0" aria-valuemax="100">
+                                    <div class="progress-bar" style="width: {{ evento.percentual_ocupacao }}%"></div>
+                                </div>
+                            </td>
+                            <td class="text-end text-nowrap">
+                                <a href="{% url 'painel:evento_participantes' evento.pk %}"
+                                   class="btn btn-icon" title="Participantes">
+                                    <i class="bi bi-people"></i>
+                                </a>
+                                <a href="{% url 'painel:evento_editar' evento.pk %}"
+                                   class="btn btn-icon" title="Editar">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                {% if evento.status != "CANCELADO" %}
+                                    <a href="{% url 'painel:evento_cancelar' evento.pk %}"
+                                       class="btn btn-icon btn-icon--danger" title="Cancelar evento">
+                                        <i class="bi bi-x-circle"></i>
+                                    </a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state empty-state--large">
+            <i class="bi bi-calendar2-x"></i>
+            {% if busca %}
+                <h3>Nenhum evento encontrado</h3>
+                <p>Não encontramos eventos para “{{ busca }}”. Tente outro termo de busca.</p>
+                <a href="{% url 'painel:eventos' %}" class="btn btn-light">Limpar busca</a>
+            {% else %}
+                <h3>Nenhum evento cadastrado</h3>
+                <p>Cadastre a primeira caminhada do CaminArte para começar.</p>
+                <a href="{% url 'painel:evento_novo' %}" class="btn btn-brand">Cadastrar evento</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

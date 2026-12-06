@@ -1,0 +1,97 @@
+{% extends "painel/base_painel.html" %}
+
+{% block title %}{% if modo == "editar" %}Editar evento{% else %}Novo evento{% endif %} • Painel CaminArte{% endblock %}
+{% block painel_titulo %}{% if modo == "editar" %}Editar evento{% else %}Cadastrar evento{% endif %}{% endblock %}
+{% block painel_subtitulo %}
+    {% if modo == "editar" %}
+        Atualize as informações da caminhada.
+    {% else %}
+        Preencha os dados da nova caminhada do CaminArte.
+    {% endif %}
+{% endblock %}
+
+{% block painel_acoes %}
+    <a href="{% url 'painel:eventos' %}" class="btn btn-light">
+        <i class="bi bi-arrow-left me-1"></i> Voltar
+    </a>
+{% endblock %}
+
+{% block painel_conteudo %}
+<div class="panel-card">
+    <div class="panel-card__header">
+        <h2>Informações do evento</h2>
+        <span class="text-muted small"><span class="campo-obrigatorio">*</span> Campos obrigatórios</span>
+    </div>
+
+    {% if form.non_field_errors %}
+        <div class="alert alert-danger d-flex align-items-start gap-2">
+            <i class="bi bi-exclamation-octagon-fill mt-1"></i>
+            <div>
+                {% for erro in form.non_field_errors %}<div>{{ erro }}</div>{% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+
+        <div class="form-section">
+            <h3 class="form-section__title"><i class="bi bi-card-text"></i> Sobre o evento</h3>
+            {% include "partials/campo.html" with field=form.titulo %}
+            {% include "partials/campo.html" with field=form.descricao %}
+        </div>
+
+        <div class="form-section">
+            <h3 class="form-section__title"><i class="bi bi-geo-alt"></i> Local e encontro</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    {% include "partials/campo.html" with field=form.local %}
+                </div>
+                <div class="col-md-6">
+                    {% include "partials/campo.html" with field=form.ponto_encontro %}
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3 class="form-section__title"><i class="bi bi-calendar3"></i> Datas, vagas e duração</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    {% include "partials/campo.html" with field=form.data_hora %}
+                </div>
+                <div class="col-md-6">
+                    {% include "partials/campo.html" with field=form.data_fim_inscricao %}
+                </div>
+                <div class="col-md-6">
+                    {% include "partials/campo.html" with field=form.quantidade_maxima_vagas %}
+                </div>
+                <div class="col-md-6">
+                    {% include "partials/campo.html" with field=form.duracao_estimada %}
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3 class="form-section__title"><i class="bi bi-image"></i> Imagem de capa</h3>
+            {% if modo == "editar" and evento.imagem %}
+                <div class="imagem-atual">
+                    <img src="{{ evento.imagem.url }}" alt="Imagem atual de {{ evento.titulo }}">
+                    <span>Imagem atual</span>
+                </div>
+            {% endif %}
+            {% include "partials/campo.html" with field=form.imagem %}
+        </div>
+
+        <div class="form-actions">
+            <a href="{% url 'painel:eventos' %}" class="btn btn-light">Cancelar</a>
+            <button type="submit" class="btn btn-brand">
+                {% if modo == "editar" %}
+                    <i class="bi bi-check2 me-1"></i> Salvar alterações
+                {% else %}
+                    <i class="bi bi-plus-lg me-1"></i> Cadastrar evento
+                {% endif %}
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

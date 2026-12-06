@@ -1,0 +1,51 @@
+{% load static %}
+<article class="evento-card">
+    <a class="evento-card__media" href="{% url 'eventos:detalhe' evento.pk %}">
+        <span class="visually-hidden">Ver detalhes de {{ evento.titulo }} — </span>
+        {% if evento.imagem %}
+            <img src="{{ evento.imagem.url }}" alt="{{ evento.titulo }}" loading="lazy">
+        {% else %}
+            <div class="evento-card__placeholder" aria-hidden="true">
+                <i class="bi bi-signpost-2"></i>
+                <span>{{ evento.local }}</span>
+            </div>
+        {% endif %}
+        <span class="status-badge status-{{ evento.status_css }}">{{ evento.status_exibicao }}</span>
+    </a>
+
+    <div class="evento-card__body">
+        <div class="evento-card__heading">
+            <div class="date-chip">
+                <strong>{{ evento.dia }}</strong>
+                <span>{{ evento.mes }}</span>
+            </div>
+            <div>
+                <h3 class="evento-card__title">
+                    <a href="{% url 'eventos:detalhe' evento.pk %}">{{ evento.titulo }}</a>
+                </h3>
+                <p class="evento-card__local">
+                    <i class="bi bi-geo-alt"></i> {{ evento.local }}
+                </p>
+            </div>
+        </div>
+
+        <div class="evento-card__meta">
+            <span><i class="bi bi-clock"></i> {{ evento.hora }}</span>
+            <span><i class="bi bi-hourglass-split"></i> {{ evento.duracao_estimada }} min</span>
+            <span><i class="bi bi-people"></i> {{ evento.vagas_disponiveis }} vaga{{ evento.vagas_disponiveis|pluralize }}</span>
+        </div>
+
+        <div class="evento-card__footer">
+            <div class="vagas-mini">
+                <div class="progress" role="progressbar" aria-label="Ocupação das vagas"
+                     aria-valuenow="{{ evento.percentual_ocupacao }}" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" style="width: {{ evento.percentual_ocupacao }}%"></div>
+                </div>
+                <small>{{ evento.inscritos_ativos }}/{{ evento.quantidade_maxima_vagas }} inscritos</small>
+            </div>
+            <a class="btn btn-sm btn-brand-outline" href="{% url 'eventos:detalhe' evento.pk %}">
+                Detalhes <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+    </div>
+</article>

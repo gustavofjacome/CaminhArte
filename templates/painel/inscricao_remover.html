@@ -1,0 +1,50 @@
+{% extends "painel/base_painel.html" %}
+
+{% block title %}Remover inscrição • Painel CaminArte{% endblock %}
+{% block painel_titulo %}Remover inscrição{% endblock %}
+{% block painel_subtitulo %}Confirme a remoção do participante selecionado.{% endblock %}
+
+{% block painel_acoes %}
+    <a href="{% url 'painel:inscricoes' %}" class="btn btn-light">
+        <i class="bi bi-arrow-left me-1"></i> Voltar
+    </a>
+{% endblock %}
+
+{% block painel_conteudo %}
+<div class="row justify-content-center">
+    <div class="col-lg-9 col-xl-8">
+        <div class="panel-card confirmacao-painel">
+            <div class="confirmacao-painel__icon confirmacao-painel__icon--danger">
+                <i class="bi bi-person-dash"></i>
+            </div>
+            <h2>Remover esta inscrição?</h2>
+            <p>
+                A vaga voltará a ficar disponível para o evento imediatamente.
+                Esta ação remove o participante da lista de inscritos.
+            </p>
+
+            <div class="resumo-confirmacao">
+                <div class="resumo-confirmacao__avatar">
+                    {{ inscricao.participante.nome|slice:":1"|upper }}
+                </div>
+                <div class="resumo-confirmacao__info">
+                    <h3>{{ inscricao.participante.nome }}</h3>
+                    <p><i class="bi bi-envelope me-1"></i> {{ inscricao.participante.email }}</p>
+                    <p><i class="bi bi-telephone me-1"></i> {{ inscricao.participante.telefone|default:"Sem telefone" }}</p>
+                    <p><i class="bi bi-calendar-event me-1"></i> {{ inscricao.evento.titulo }} — {{ inscricao.evento.data_hora|date:"d/m/Y" }}</p>
+                </div>
+            </div>
+
+            <form method="post" class="d-flex flex-wrap justify-content-end gap-2 mt-4">
+                {% csrf_token %}
+                <a href="{% url 'painel:evento_participantes' inscricao.evento.pk %}" class="btn btn-light">
+                    Não, manter inscrição
+                </a>
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash3 me-1"></i> Sim, remover inscrição
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

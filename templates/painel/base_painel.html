@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="panel-shell">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-3">
+                <aside class="panel-sidebar">
+                    <div class="panel-user">
+                        <div class="panel-user__avatar">{{ user.iniciais }}</div>
+                        <div class="panel-user__info">
+                            <strong>{{ user.nome_exibicao }}</strong>
+                            <span>{{ user.email }}</span>
+                        </div>
+                    </div>
+
+                    <nav class="panel-nav" aria-label="Navegação do painel">
+                        <span class="panel-nav__label">Gerenciamento</span>
+                        <a href="{% url 'painel:dashboard' %}"
+                           class="panel-nav__link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                            <i class="bi bi-grid-1x2"></i> Visão geral
+                        </a>
+                        <a href="{% url 'painel:eventos' %}"
+                           class="panel-nav__link {% if request.resolver_match.url_name == 'eventos' or request.resolver_match.url_name == 'evento_novo' or request.resolver_match.url_name == 'evento_editar' or request.resolver_match.url_name == 'evento_cancelar' or request.resolver_match.url_name == 'evento_participantes' %}active{% endif %}">
+                            <i class="bi bi-calendar2-week"></i> Eventos
+                        </a>
+                        <a href="{% url 'painel:inscricoes' %}"
+                           class="panel-nav__link {% if request.resolver_match.url_name == 'inscricoes' or request.resolver_match.url_name == 'inscricao_remover' %}active{% endif %}">
+                            <i class="bi bi-people"></i> Inscrições
+                        </a>
+
+                        <span class="panel-nav__label">Atalhos</span>
+                        <a href="{% url 'painel:evento_novo' %}" class="panel-nav__link">
+                            <i class="bi bi-plus-circle"></i> Novo evento
+                        </a>
+                        <a href="{% url 'eventos:lista' %}" class="panel-nav__link" target="_blank" rel="noopener">
+                            <i class="bi bi-box-arrow-up-right"></i> Ver site
+                        </a>
+                    </nav>
+
+                    <div class="panel-sidebar__footer">
+                        <form action="{% url 'logout' %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="panel-logout">
+                                <i class="bi bi-box-arrow-right"></i> Encerrar sessão
+                            </button>
+                        </form>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="col-lg-9">
+                <div class="panel-header">
+                    <div>
+                        <h1>{% block painel_titulo %}Painel{% endblock %}</h1>
+                        <p>{% block painel_subtitulo %}{% endblock %}</p>
+                    </div>
+                    <div class="panel-header__actions">
+                        {% block painel_acoes %}{% endblock %}
+                    </div>
+                </div>
+
+                {% block painel_conteudo %}{% endblock %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

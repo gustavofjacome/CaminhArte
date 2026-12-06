@@ -1,0 +1,128 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="CaminArte — visitas e experiências por locais pouco explorados de Natal/RN.">
+    <title>{% block title %}CaminArte{% endblock %}</title>
+
+    <link rel="icon" type="image/png" href="{% static 'img/logo.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="{% static 'vendor/bootstrap/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header class="site-header" id="siteHeader">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="{% url 'core:home' %}">
+                    <img src="{% static 'img/logo.png' %}" alt="Logo do CaminArte" class="brand-logo">
+                    <span class="brand-text">Camin<span>Arte</span></span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                        aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+                               href="{% url 'core:home' %}">Início</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'lista' %}active{% endif %}"
+                               href="{% url 'eventos:lista' %}">Eventos</a>
+                        </li>
+                        {% if user.is_authenticated %}
+                            <li class="nav-item ms-lg-2">
+                                <a class="btn btn-brand btn-sm" href="{% url 'painel:dashboard' %}">
+                                    <i class="bi bi-speedometer2 me-1"></i> Painel
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <form action="{% url 'logout' %}" method="post" class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-link nav-link btn-sair">
+                                        Sair <i class="bi bi-box-arrow-right ms-1"></i>
+                                    </button>
+                                </form>
+                            </li>
+                        {% else %}
+                            <li class="nav-item ms-lg-2">
+                                <a class="btn btn-brand-outline btn-sm" href="{% url 'login' %}">
+                                    <i class="bi bi-person-lock me-1"></i> Área do organizador
+                                </a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    {% if messages %}
+        <div class="container messages-wrap">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show shadow-sm" role="alert">
+                    <i class="bi {% if message.tags == 'success' %}bi-check-circle-fill{% elif message.tags == 'danger' %}bi-exclamation-octagon-fill{% elif message.tags == 'warning' %}bi-exclamation-triangle-fill{% else %}bi-info-circle-fill{% endif %} me-2"></i>
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-5">
+                    <a class="footer-brand" href="{% url 'core:home' %}">
+                        <img src="{% static 'img/logo.png' %}" alt="" class="footer-logo">
+                        <span>Camin<span>Arte</span></span>
+                    </a>
+                    <p class="footer-text">
+                        Projeto de extensão que aproxima a comunidade de Natal/RN dos
+                        locais urbanos pouco explorados da cidade, por meio de visitas
+                        guiadas e experiências coletivas.
+                    </p>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h2 class="footer-title">Navegação</h2>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'core:home' %}">Página inicial</a></li>
+                        <li><a href="{% url 'eventos:lista' %}">Eventos disponíveis</a></li>
+                        <li><a href="{% url 'login' %}">Área do organizador</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <h2 class="footer-title">Projeto</h2>
+                    <ul class="footer-links">
+                        <li><i class="bi bi-geo-alt me-2"></i>Natal — Rio Grande do Norte</li>
+                        <li><i class="bi bi-mortarboard me-2"></i>Projeto de extensão</li>
+                        <li><i class="bi bi-heart me-2"></i>Feito por quem caminha junto</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; {% now "Y" %} CaminArte. Todos os direitos reservados.</span>
+                <span>Descubra Natal por outros caminhos.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

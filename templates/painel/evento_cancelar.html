@@ -1,0 +1,57 @@
+{% extends "painel/base_painel.html" %}
+
+{% block title %}Cancelar evento • Painel CaminArte{% endblock %}
+{% block painel_titulo %}Cancelar evento{% endblock %}
+{% block painel_subtitulo %}Confirme o cancelamento da caminhada selecionada.{% endblock %}
+
+{% block painel_acoes %}
+    <a href="{% url 'painel:eventos' %}" class="btn btn-light">
+        <i class="bi bi-arrow-left me-1"></i> Voltar
+    </a>
+{% endblock %}
+
+{% block painel_conteudo %}
+<div class="row justify-content-center">
+    <div class="col-lg-9 col-xl-8">
+        <div class="panel-card confirmacao-painel">
+            <div class="confirmacao-painel__icon confirmacao-painel__icon--danger">
+                <i class="bi bi-exclamation-triangle"></i>
+            </div>
+            <h2>Deseja cancelar este evento?</h2>
+            <p>
+                O evento será marcado como <strong>cancelado</strong> e não poderá mais
+                receber novas inscrições. As inscrições já realizadas permanecem registradas
+                para consulta da organização.
+            </p>
+
+            {% if evento.status == "CANCELADO" %}
+                <div class="alert alert-warning">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Este evento já está cancelado.
+                </div>
+            {% else %}
+                <div class="resumo-confirmacao">
+                    <div class="resumo-confirmacao__date">
+                        <strong>{{ evento.dia }}</strong>
+                        <span>{{ evento.mes }}</span>
+                    </div>
+                    <div class="resumo-confirmacao__info">
+                        <h3>{{ evento.titulo }}</h3>
+                        <p><i class="bi bi-geo-alt me-1"></i> {{ evento.local }}</p>
+                        <p><i class="bi bi-calendar-event me-1"></i> {{ evento.data_hora|date:"d/m/Y" }} às {{ evento.hora }}</p>
+                        <p><i class="bi bi-people me-1"></i> {{ evento.inscritos_ativos }} inscrito{{ evento.inscritos_ativos|pluralize }}</p>
+                    </div>
+                </div>
+
+                <form method="post" class="d-flex flex-wrap justify-content-end gap-2 mt-4">
+                    {% csrf_token %}
+                    <a href="{% url 'painel:eventos' %}" class="btn btn-light">Não, manter evento</a>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-x-circle me-1"></i> Sim, cancelar evento
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

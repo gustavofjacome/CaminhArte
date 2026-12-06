@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Inscrição confirmada • CaminArte{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="confirmacao-card">
+                    <div class="confirmacao-icon">
+                        <i class="bi bi-check-lg"></i>
+                    </div>
+
+                    <span class="eyebrow">Tudo certo!</span>
+                    <h1>Inscrição realizada com sucesso</h1>
+                    <p class="confirmacao-text">
+                        Olá, <strong>{{ inscricao.participante.nome }}</strong>! Sua vaga em
+                        <strong>{{ inscricao.evento.titulo }}</strong> está reservada.
+                        Anote as informações abaixo e nos vemos no ponto de encontro.
+                    </p>
+
+                    <div class="confirmacao-evento">
+                        <div class="confirmacao-evento__date">
+                            <strong>{{ inscricao.evento.dia }}</strong>
+                            <span>{{ inscricao.evento.mes }}</span>
+                        </div>
+                        <div class="confirmacao-evento__info">
+                            <h2>{{ inscricao.evento.titulo }}</h2>
+                            <ul>
+                                <li><i class="bi bi-calendar-event"></i> {{ inscricao.evento.data_hora|date:"d \d\e F \d\e Y" }} às {{ inscricao.evento.hora }}</li>
+                                <li><i class="bi bi-geo-alt"></i> {{ inscricao.evento.local }}</li>
+                                <li><i class="bi bi-pin-map"></i> {{ inscricao.evento.ponto_encontro|default:"Ponto de encontro a definir" }}</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="confirmacao-dados">
+                        <div>
+                            <span>Protocolo</span>
+                            <strong>#{{ inscricao.pk|stringformat:"05d" }}</strong>
+                        </div>
+                        <div>
+                            <span>E-mail</span>
+                            <strong>{{ inscricao.participante.email }}</strong>
+                        </div>
+                        <div>
+                            <span>Inscrição em</span>
+                            <strong>{{ inscricao.data_inscricao|date:"d/m/Y \à\s H:i" }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="confirmacao-actions">
+                        <a href="{% url 'eventos:detalhe' inscricao.evento.pk %}" class="btn btn-brand">
+                            Ver evento
+                        </a>
+                        <a href="{% url 'eventos:lista' %}" class="btn btn-light">
+                            Ver outros eventos
+                        </a>
+                        <button type="button" class="btn btn-outline-brand" onclick="window.print()">
+                            <i class="bi bi-printer me-1"></i> Imprimir comprovante
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

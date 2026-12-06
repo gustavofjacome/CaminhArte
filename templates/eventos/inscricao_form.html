@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Inscrição • {{ evento.titulo }}{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero--small">
+    <div class="container">
+        <nav aria-label="breadcrumb" class="breadcrumb-wrap">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Início</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'eventos:lista' %}">Eventos</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'eventos:detalhe' evento.pk %}">{{ evento.titulo }}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Inscrição</li>
+            </ol>
+        </nav>
+        <span class="eyebrow eyebrow--light">Inscrição gratuita</span>
+        <h1>Reserve sua vaga</h1>
+        <p>Preencha seus dados para participar de <strong>{{ evento.titulo }}</strong>.</p>
+    </div>
+</section>
+
+<section class="section section--tight">
+    <div class="container">
+        <div class="row g-4 g-lg-5">
+            <div class="col-lg-5">
+                <aside class="resumo-evento">
+                    <div class="resumo-evento__banner">
+                        {% if evento.imagem %}
+                            <img src="{{ evento.imagem.url }}" alt="{{ evento.titulo }}">
+                        {% else %}
+                            <div class="resumo-evento__placeholder"><i class="bi bi-signpost-2"></i></div>
+                        {% endif %}
+                    </div>
+
+                    <div class="resumo-evento__body">
+                        <span class="status-badge status-{{ evento.status_css }}">{{ evento.status_exibicao }}</span>
+                        <h2>{{ evento.titulo }}</h2>
+
+                        <ul class="resumo-lista">
+                            <li><i class="bi bi-calendar-event"></i> {{ evento.data_hora|date:"d \d\e F \d\e Y" }} às {{ evento.hora }}</li>
+                            <li><i class="bi bi-geo-alt"></i> {{ evento.local }}</li>
+                            <li><i class="bi bi-pin-map"></i> {{ evento.ponto_encontro|default:"Ponto de encontro a definir" }}</li>
+                            <li><i class="bi bi-hourglass-split"></i> Duração estimada de {{ evento.duracao_estimada }} minutos</li>
+                            <li><i class="bi bi-people"></i> {{ evento.vagas_disponiveis }} vaga{{ evento.vagas_disponiveis|pluralize }} disponível{{ evento.vagas_disponiveis|pluralize }}</li>
+                        </ul>
+
+                        <div class="resumo-evento__prazo">
+                            <i class="bi bi-alarm"></i>
+                            <span>Inscrições até {{ evento.data_fim_inscricao|date:"d/m/Y \à\s H:i" }}</span>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="form-card">
+                    <div class="form-card__header">
+                        <div class="form-card__icon"><i class="bi bi-person-plus"></i></div>
+                        <div>
+                            <h2>Seus dados</h2>
+                            <p>Não é necessário criar conta. É rápido e seguro.</p>
+                        </div>
+                    </div>
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger d-flex align-items-start gap-2">
+                            <i class="bi bi-exclamation-octagon-fill mt-1"></i>
+                            <div>
+                                {% for erro in form.non_field_errors %}<div>{{ erro }}</div>{% endfor %}
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+
+                        {% for field in form %}
+                            {% include "partials/campo.html" with field=field %}
+                        {% endfor %}
+
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" value="" id="confirmarDados" required>
+                            <label class="form-check-label" for="confirmarDados">
+                                Confirmo que os dados informados estão corretos e que poderei
+                                participar da visita na data e horário indicados.
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-brand btn-lg w-100">
+                            Confirmar inscrição <i class="bi bi-check2-circle ms-1"></i>
+                        </button>
+
+                        <p class="form-card__privacidade">
+                            <i class="bi bi-lock me-1"></i>
+                            Seus dados serão utilizados somente para a organização deste evento,
+                            em conformidade com a LGPD.
+                        </p>
+                    </form>
+
+                    <div class="form-card__footer">
+                        <a href="{% url 'eventos:detalhe' evento.pk %}" class="link-voltar">
+                            <i class="bi bi-arrow-left me-1"></i> Voltar para os detalhes do evento
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
