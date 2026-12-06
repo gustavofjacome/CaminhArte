@@ -1,6 +1,7 @@
 # Modelo de Domínio
 
 Descrição e imagem do diagrama de classes de domínio...
+![Diagrama de Dominio](/doc/dominio/imgs/diagrama-dominio.png)
 
 ## Glossário (sugestão)
 
