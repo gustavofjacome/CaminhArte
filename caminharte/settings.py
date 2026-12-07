@@ -9,20 +9,19 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Segurança: ler variáveis de ambiente (nunca hardcode de senhas/chaves)
-# Se DJANGO_SECRET_KEY for "generateValue: true", gera uma chave secreta
-SECRET_KEY_ENV = os.environ.get("DJANGO_SECRET_KEY", "")
-if SECRET_KEY_ENV == "generateValue: true" or not SECRET_KEY_ENV:
-    import secrets
-    SECRET_KEY = secrets.token_urlsafe(64)
+SECRET_KEY_ENV = os.environ.get("DJANGO_SECRET_KEY", "").strip()
+if not SECRET_KEY_ENV or "generateValue" in SECRET_KEY_ENV:
+    SECRET_KEY = "django-insecure-caminharte-desenvolvimento-apenas-nao-use-em-producao"
 else:
     SECRET_KEY = SECRET_KEY_ENV
 
-DEBUG = os.environ.get("DJANGO_DEBUG", "False").lower() == "true"
+DEBUG = os.environ.get("DJANGO_DEBUG", "1").lower() in ("1", "true", "yes")
 
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",")
+    for host in os.environ.get(
+        "DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,0.0.0.0,testserver"
+    ).split(",")
     if host.strip()
 ]
 
@@ -77,9 +76,7 @@ WSGI_APPLICATION = "caminharte.wsgi.application"
 ASGI_APPLICATION = "caminharte.asgi.application"
 
 # Database
-# https://docs.djangoproject.com/en/5.0/ref/settings/#databases
 
-# Em produção o Render.com fornece DATABASE_URL; em desenvolvimento usa SQLite
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
@@ -87,28 +84,57 @@ DATABASES = {
     }
 }
 
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/5.0/howto/static-files/
+# Authentication
 
-STATIC_URL = "static/"
+AUTH_USER_MODEL = "usuarios.Organizador"
+
+AUTH_PASSWORD_VALIDATORS = [
+    {
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
+    },
+    {
+        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+        "OPTIONS": {"min_length": 6},
+    },
+    {
+        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
+    },
+    {
+        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
+    },
+]
+
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "painel:dashboard"
+LOGOUT_REDIRECT_URL = "core:home"
+
+# Internationalization
+
+LANGUAGE_CODE = "pt-br"
+
+TIME_ZONE = "America/Fortaleza"
+
+USE_I18N = True
+
+USE_TZ = True
+
+# Static files (CSS, JavaScript, Images)
+
+STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # Media files
-# Em produção usará Cloudinary (configurado via variáveis de ambiente)
-# Em desenvolvimento usa arquivos locais
-MEDIA_URL = "media/"
+
+MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# E-mail (usado apenas em desenvolvimento)
+# E-mail desativado (apenas console, sem SMTP externo)
 
-MAILERS = {
-    "default": {
-        "BACKEND": "django.core.mail.backends.console.EmailBackend",
-    },
-}
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+DEFAULT_FROM_EMAIL = "noreply@caminharte.local"
 
 # Mensagens traduzidas para a interface
 

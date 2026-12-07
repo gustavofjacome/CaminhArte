@@ -2,8 +2,7 @@
 # exit on error
 set -o errexit
 
-# Change to project directory
-cd /opt/render/project/src
+cd "$(dirname "$0")"
 
 # Install dependencies
 pip install -r requirements.txt
@@ -12,7 +11,7 @@ pip install -r requirements.txt
 python manage.py collectstatic --noinput --settings=caminharte.production
 
 # Run migrations
-python manage.py migrate --settings=caminharte.production
+python manage.py migrate --noinput --settings=caminharte.production
 
-# Cria um superusuário com a senha definida no ambiente
-python manage.py runscript createsuperuser --settings=caminharte.production
+# Cria/atualiza o superusuário com a senha definida em ADMIN_PASSWORD
+python manage.py shell -c "from scripts.createsuperuser import run; run()" --settings=caminharte.production
